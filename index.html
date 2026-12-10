@@ -2214,14 +2214,14 @@
                   </tr>
                   <tr data-tier-row="t5">
                     <td>11개월 이상</td>
-                    <td>80.00%</td>
+                    <td>80.00% 고정 (경과비율 미적용)</td>
                     <td>0.50%</td>
                   </tr>
                 </tbody>
               </table>
               <div class="tier-formula-box">
-                · 계산이율 = 약정기본이율 × (중도해지비율 ÷ 100) × (경과월수 ÷ 계약월수)<br />
-                · 최종 중도해지이율 = MAX(계산이율, 최소이율)
+                · 11개월 미만: MAX(약정기본이율 × (중도해지비율 ÷ 100) × (경과월수 ÷ 계약월수), 최소이율)<br />
+                · 11개월 이상: 기본이율 × 80% 고정 (경과비율 미적용, 최소 0.50%)
               </div>
             </details>
           </div>
@@ -2547,7 +2547,7 @@
         { id: 't2', minMonths: 3, maxMonths: 6, label: '3개월 이상 ~ 6개월 미만', ratioPct: 50.0, minRate: 0.50 },
         { id: 't3', minMonths: 6, maxMonths: 9, label: '6개월 이상 ~ 9개월 미만', ratioPct: 60.0, minRate: 0.50 },
         { id: 't4', minMonths: 9, maxMonths: 11, label: '9개월 이상 ~ 11개월 미만', ratioPct: 70.0, minRate: 0.50 },
-        { id: 't5', minMonths: 11, maxMonths: Infinity, label: '11개월 이상', ratioPct: 80.0, minRate: 0.50 }
+        { id: 't5', minMonths: 11, maxMonths: Infinity, label: '11개월 이상', ratioPct: 80.0, minRate: 0.50, fixedNoElapsedRatio: true }
       ];
 
       const state = {
@@ -3002,7 +3002,9 @@
         if (!Number.isFinite(contractMonths) || contractMonths <= 0) return null;
 
         const tier = getMGEarlyTier(elapsedMonthsCapped);
-        const calcRate = contractRate * (tier.ratioPct / 100) * (elapsedMonthsCapped / contractMonths);
+        const calcRate = tier.fixedNoElapsedRatio
+          ? contractRate * (tier.ratioPct / 100)
+          : contractRate * (tier.ratioPct / 100) * (elapsedMonthsCapped / contractMonths);
         const finalRate = Math.max(calcRate, tier.minRate);
         const isMinApplied = calcRate < tier.minRate - 1e-12;
 
@@ -3011,7 +3013,8 @@
           calcRate,
           minRate: tier.minRate,
           finalRate,
-          isMinApplied
+          isMinApplied,
+          isFixedNoElapsedRatio: Boolean(tier.fixedNoElapsedRatio)
         };
       }
 
@@ -3277,14 +3280,17 @@
           el.mgFinalEarlyRateBadge.textContent = `연 ${mgEarly.finalRate.toFixed(2)}%`;
           el.mgFinalEarlyRateBadge.classList.remove('is-waiting');
           el.mgTierLabelText.textContent = mgEarly.tier.label;
-          el.mgTierRatioText.textContent = `${mgEarly.tier.ratioPct.toFixed(2)}%`;
+          el.mgTierRatioText.textContent = mgEarly.isFixedNoElapsedRatio
+            ? `${mgEarly.tier.ratioPct.toFixed(2)}% 고정 (경과비율 미적용)`
+            : `${mgEarly.tier.ratioPct.toFixed(2)}%`;
           el.mgMinAppliedText.textContent = mgEarly.isMinApplied
             ? `적용 (최소 ${mgEarly.minRate.toFixed(2)}%)`
             : `미적용 (최소 ${mgEarly.minRate.toFixed(2)}%)`;
           el.mgMinAppliedText.classList.toggle('is-min-applied', mgEarly.isMinApplied);
           el.mgFinalRateText.textContent = `${mgEarly.finalRate.toFixed(2)}%`;
-          el.mgFormulaDetailText.textContent =
-            `계산식: ${contractRate.toFixed(2)}% × ${mgEarly.tier.ratioPct.toFixed(2)}% × (${elapsedMonthsCapped.toFixed(2)} ÷ ${totalMonths}) = ${mgEarly.calcRate.toFixed(2)}% → 최종 ${mgEarly.finalRate.toFixed(2)}%`;
+          el.mgFormulaDetailText.textContent = mgEarly.isFixedNoElapsedRatio
+            ? `계산식: 기본이율 ${contractRate.toFixed(2)}% × 80% 고정 (경과비율 미적용, 최소 0.50%) = ${mgEarly.calcRate.toFixed(2)}% → 최종 ${mgEarly.finalRate.toFixed(2)}%`
+            : `계산식: ${contractRate.toFixed(2)}% × ${mgEarly.tier.ratioPct.toFixed(2)}% × (${elapsedMonthsCapped.toFixed(2)} ÷ ${totalMonths}) = ${mgEarly.calcRate.toFixed(2)}% → 최종 ${mgEarly.finalRate.toFixed(2)}%`;
         } else {
           el.mgFinalEarlyRateBadge.textContent = '대기 중';
           el.mgFinalEarlyRateBadge.classList.add('is-waiting');
@@ -3562,7 +3568,9 @@
           ? `${formatSpanLabel(elapsedSpan)} (${elapsedDaysCapped}일)`
           : '-';
         const mgEarlySummaryStr = mgEarly
-          ? `${mgEarly.finalRate.toFixed(2)}% [${mgEarly.tier.label} · 비율 ${mgEarly.tier.ratioPct.toFixed(2)}% · 최소이율 ${mgEarly.isMinApplied ? '적용' : '미적용'}]`
+          ? (mgEarly.isFixedNoElapsedRatio
+            ? `${mgEarly.finalRate.toFixed(2)}% [11개월 이상 · 기본이율 × 80% 고정 (경과비율 미적용, 최소 0.50%) · 최소이율 ${mgEarly.isMinApplied ? '적용' : '미적용'}]`
+            : `${mgEarly.finalRate.toFixed(2)}% [${mgEarly.tier.label} · 비율 ${mgEarly.tier.ratioPct.toFixed(2)}% · 최소이율 ${mgEarly.isMinApplied ? '적용' : '미적용'}]`)
           : '-';
 
         state.lastSummaryText = [
