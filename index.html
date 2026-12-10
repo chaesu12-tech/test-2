@@ -1,0 +1,3841 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>신목동새마을금고 · 예적금 중도해지 vs 범위내대출 비교 계산기</title>
+  <meta name="description" content="신목동새마을금고 전용 예적금 중도해지 vs 범위내대출(예적금담보대출) 유불리 비교 계산기. 날짜 기반 자동 중도해지이율 산출 및 만기일시상환(+2.0%p 고정) 실시간 비교." />
+  <meta id="themeColorMeta" name="theme-color" content="#0066B3" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="신목동MG계산기" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png" />
+  <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png" />
+  <style>
+    :root {
+      --mg-blue: #0066B3;
+      --mg-blue-hover: #005291;
+      --mg-blue-deep: #004780;
+      --mg-sky: #00A0E9;
+      --mg-sky-soft: rgba(0, 160, 233, 0.12);
+
+      --bg-page: #f3f6fa;
+      --bg-surface: #ffffff;
+      --bg-subtle: #edf3f9;
+      --bg-input: #f8fafd;
+      --bg-hover: #e3edf7;
+
+      --border-default: #d7e2ee;
+      --border-strong: #b8cadc;
+      --border-focus: #00A0E9;
+
+      --text-primary: #142235;
+      --text-secondary: #4e6078;
+      --text-muted: #76889e;
+      --placeholder-color: #b8c0cc;
+
+      --accent: #0066B3;
+      --accent-hover: #005291;
+      --accent-soft: rgba(0, 102, 179, 0.1);
+      --accent-border: rgba(0, 102, 179, 0.24);
+
+      --win-loan-text: #066e4e;
+      --win-loan-strong: #05825b;
+      --win-loan-bg: #ecfbf5;
+      --win-loan-border: #a7e4cc;
+
+      --win-cancel-text: #a14306;
+      --win-cancel-strong: #c75308;
+      --win-cancel-bg: #fff5ec;
+      --win-cancel-border: #f5c99f;
+
+      --tie-text: #3c5068;
+      --tie-bg: #eef3f8;
+      --tie-border: #cdd9e6;
+
+      --warn-text: #b82424;
+      --warn-bg: #fdf1f1;
+      --warn-border: #f0bebe;
+
+      --shadow-sm: 0 1px 2px rgba(10, 38, 71, 0.04);
+      --shadow-md: 0 6px 20px rgba(0, 66, 122, 0.08), 0 1px 3px rgba(10, 38, 71, 0.04);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --transition: 0.18s ease;
+    }
+
+    [data-theme="dark"] {
+      --mg-blue: #2292e6;
+      --mg-blue-hover: #42a7f2;
+      --mg-blue-deep: #0066B3;
+      --mg-sky: #33b8f5;
+      --mg-sky-soft: rgba(0, 160, 233, 0.18);
+
+      --bg-page: #0e141d;
+      --bg-surface: #151d29;
+      --bg-subtle: #1c2737;
+      --bg-input: #101722;
+      --bg-hover: #243347;
+
+      --border-default: #263448;
+      --border-strong: #374a66;
+      --border-focus: #33b8f5;
+
+      --text-primary: #eef4fb;
+      --text-secondary: #9fb2c9;
+      --text-muted: #70859f;
+      --placeholder-color: #5a6475;
+
+      --accent: #2ea2f2;
+      --accent-hover: #52b6fa;
+      --accent-soft: rgba(46, 162, 242, 0.16);
+      --accent-border: rgba(51, 184, 245, 0.34);
+
+      --win-loan-text: #6de2b4;
+      --win-loan-strong: #34d399;
+      --win-loan-bg: rgba(16, 108, 78, 0.24);
+      --win-loan-border: rgba(52, 211, 153, 0.36);
+
+      --win-cancel-text: #ffb978;
+      --win-cancel-strong: #fb923c;
+      --win-cancel-bg: rgba(138, 66, 14, 0.26);
+      --win-cancel-border: rgba(251, 146, 60, 0.38);
+
+      --tie-text: #b7c6d8;
+      --tie-bg: #1a2433;
+      --tie-border: #2c3c52;
+
+      --warn-text: #ff9494;
+      --warn-bg: rgba(140, 28, 28, 0.28);
+      --warn-border: rgba(248, 113, 113, 0.38);
+
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.36);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard Variable", "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Segoe UI", sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.5;
+      word-break: keep-all;
+      transition: background-color var(--transition), color var(--transition);
+      padding-bottom: 64px;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Header */
+    .app-header {
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-default);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      transition: background-color var(--transition), border-color var(--transition);
+    }
+
+    .brand-top-stripe {
+      height: 3px;
+      width: 100%;
+      background: linear-gradient(90deg, #0066B3 0%, #00A0E9 65%, #38C4FF 100%);
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 13px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .mg-logo-svg {
+      width: 42px;
+      height: 42px;
+      flex-shrink: 0;
+      border-radius: 11px;
+      box-shadow: 0 2px 8px rgba(0, 102, 179, 0.22);
+    }
+
+    .title-group {
+      min-width: 0;
+    }
+
+    .title-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .title-group h1 {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+      line-height: 1.25;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      color: #0066B3;
+      background: rgba(0, 160, 233, 0.14);
+      border: 1px solid rgba(0, 160, 233, 0.3);
+      white-space: nowrap;
+    }
+
+    [data-theme="dark"] .brand-badge {
+      color: #66d1ff;
+      background: rgba(0, 160, 233, 0.18);
+      border-color: rgba(51, 184, 245, 0.35);
+    }
+
+    .title-group p {
+      margin: 2px 0 0;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      line-height: 1.3;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-default);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--transition), border-color var(--transition), color var(--transition), transform 0.1s ease;
+    }
+
+    .icon-btn:hover {
+      background: var(--bg-subtle);
+      border-color: var(--border-strong);
+    }
+
+    .icon-btn:active {
+      transform: scale(0.98);
+    }
+
+    .icon-btn.reset-btn:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .icon-btn svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1200px;
+      margin: 24px auto 0;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .column {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      min-width: 0;
+    }
+
+    .results-column {
+      position: sticky;
+      top: 90px;
+    }
+
+    /* Card */
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+      transition: background-color var(--transition), border-color var(--transition);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-default);
+    }
+
+    .card-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    .section-tag {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: linear-gradient(135deg, #0066B3, #00A0E9);
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .policy-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--mg-sky-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+      font-size: 0.73rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* Form Controls */
+    .form-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .field-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    label.field-label,
+    span.field-label {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .field-hint {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    /* Segmented Control */
+    .segmented {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      padding: 4px;
+      background: var(--bg-subtle);
+      border-radius: 10px;
+      border: 1px solid var(--border-default);
+    }
+
+    .segmented button {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 9px 12px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background-color var(--transition), color var(--transition), box-shadow var(--transition);
+    }
+
+    .segmented button.active {
+      background: var(--bg-surface);
+      color: var(--accent);
+      font-weight: 700;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Inputs */
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .input-with-btn {
+      display: flex;
+      align-items: stretch;
+      gap: 8px;
+    }
+
+    .input-control,
+    .select-control {
+      width: 100%;
+      height: 44px;
+      padding: 0 14px;
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      background: var(--bg-input);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-sm);
+      outline: none;
+      transition: border-color var(--transition), box-shadow var(--transition), background-color var(--transition);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .input-control::placeholder {
+      color: var(--placeholder-color);
+      font-weight: 400;
+      opacity: 1;
+    }
+
+    input[type="date"].input-control {
+      padding: 0 12px;
+      font-size: 0.92rem;
+    }
+
+    input[type="date"].input-control.date-empty {
+      color: var(--placeholder-color);
+      font-weight: 400;
+    }
+
+    input[type="date"].input-control:focus {
+      color: var(--text-primary);
+    }
+
+    [data-theme="dark"] input[type="date"].input-control {
+      color-scheme: dark;
+    }
+
+    .input-control.has-suffix {
+      padding-right: 48px;
+      text-align: right;
+    }
+
+    .input-control:focus,
+    .select-control:focus {
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 3px var(--mg-sky-soft);
+      background: var(--bg-surface);
+    }
+
+    .input-suffix {
+      position: absolute;
+      right: 14px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .select-control {
+      font-weight: 500;
+      font-size: 0.88rem;
+      cursor: pointer;
+      appearance: none;
+      background-image: linear-gradient(45deg, transparent 50%, var(--text-muted) 50%),
+                        linear-gradient(135deg, var(--text-muted) 50%, transparent 50%);
+      background-position: calc(100% - 18px) 19px, calc(100% - 13px) 19px;
+      background-size: 5px 5px, 5px 5px;
+      background-repeat: no-repeat;
+      padding-right: 34px;
+    }
+
+    .inline-action-btn {
+      height: 44px;
+      padding: 0 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color var(--transition), color var(--transition), border-color var(--transition), transform 0.1s ease;
+    }
+
+    .inline-action-btn:hover {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .inline-action-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* Quick Buttons */
+    .quick-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .chip-btn {
+      border: 1px solid var(--border-default);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.77rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color var(--transition), color var(--transition), border-color var(--transition);
+    }
+
+    .chip-btn:hover {
+      background: var(--bg-hover);
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    .chip-btn.accent-chip {
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+    }
+
+    .chip-btn.accent-chip:hover {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .chip-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .chip-btn.active:hover {
+      background: var(--accent-hover);
+      color: #ffffff;
+      border-color: var(--accent-hover);
+    }
+
+    /* Rate Presets & Steppers */
+    .preset-control-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 2px;
+    }
+
+    .preset-grid-5 {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 6px;
+      flex: 1 1 220px;
+    }
+
+    .stepper-pair {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+      flex: 0 0 auto;
+    }
+
+    .preset-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .preset-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .preset-grid-5 .chip-btn,
+    .preset-grid-4 .chip-btn,
+    .preset-grid-3 .chip-btn {
+      width: 100%;
+      padding: 6px 4px;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .stepper-pair .chip-btn {
+      padding: 6px 9px;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      background: var(--bg-surface);
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .stepper-pair .chip-btn:hover {
+      background: var(--bg-hover);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Auto Info Bars & MG Fixed Cards */
+    .meta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      padding: 10px 13px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-default);
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    .meta-bar strong {
+      color: var(--text-primary);
+      font-weight: 700;
+    }
+
+    .meta-bar .highlight-val {
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    .maturity-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 10px 13px;
+      border-radius: var(--radius-sm);
+      background: var(--mg-sky-soft);
+      border: 1px solid var(--accent-border);
+      font-size: 0.83rem;
+      color: var(--text-secondary);
+    }
+
+    .maturity-banner strong {
+      color: var(--accent);
+      font-size: 0.9rem;
+      font-weight: 800;
+    }
+
+    .elapsed-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      padding: 11px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-default);
+    }
+
+    .elapsed-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .elapsed-cell-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .elapsed-cell-value {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.3;
+    }
+
+    .elapsed-cell-sub {
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+    }
+
+    /* MG Auto Early Termination Rate Box */
+    .mg-auto-box {
+      padding: 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      border: 1px solid var(--accent-border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .mg-auto-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .mg-auto-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mg-final-rate-pill {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 5px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #0066B3, #00A0E9);
+      color: #ffffff;
+      font-size: 0.88rem;
+      font-weight: 800;
+    }
+
+    .mg-final-rate-pill.is-waiting {
+      background: var(--bg-hover);
+      color: var(--text-muted);
+    }
+
+    .mg-rate-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .mg-rate-item {
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-default);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .mg-rate-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .mg-rate-value {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .mg-rate-value.is-accent {
+      color: var(--accent);
+    }
+
+    .mg-rate-value.is-min-applied {
+      color: var(--win-cancel-strong);
+    }
+
+    .mg-formula-note {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    /* Collapsible Tier Table */
+    .tier-details {
+      border-top: 1px dashed var(--border-strong);
+      padding-top: 8px;
+    }
+
+    .tier-details summary {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      user-select: none;
+    }
+
+    .tier-details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .tier-details summary::after {
+      content: '펼쳐보기 ▾';
+      font-size: 0.73rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .tier-details[open] summary::after {
+      content: '접기 ▴';
+    }
+
+    .tier-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 0.76rem;
+      background: var(--bg-surface);
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border-default);
+    }
+
+    .tier-table th,
+    .tier-table td {
+      padding: 7px 8px;
+      border-bottom: 1px solid var(--border-default);
+      text-align: center;
+    }
+
+    .tier-table th {
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-weight: 700;
+    }
+
+    .tier-table td:first-child,
+    .tier-table th:first-child {
+      text-align: left;
+      padding-left: 10px;
+    }
+
+    .tier-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .tier-table tr.tier-active td {
+      background: var(--mg-sky-soft);
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .tier-formula-box {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 6px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-default);
+      font-size: 0.73rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    /* Fixed Loan Rate Panel */
+    .fixed-rate-panel {
+      padding: 13px 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      border: 1px solid var(--accent-border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .fixed-rate-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .fixed-rate-value {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .fixed-rate-sub {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .loan-period-group {
+      padding: 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-default);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .loan-period-group .input-control {
+      background: var(--bg-surface);
+    }
+
+    .loan-limit-hint {
+      font-size: 0.77rem;
+      color: var(--text-secondary);
+      line-height: 1.45;
+      padding: 2px 2px 0;
+    }
+
+    /* Alert Box */
+    .alert-box {
+      display: none;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+      font-size: 0.8rem;
+      font-weight: 600;
+      line-height: 1.45;
+    }
+
+    .alert-box.show {
+      display: flex;
+    }
+
+    .alert-box svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* Checkbox */
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-subtle);
+      cursor: pointer;
+      user-select: none;
+      font-size: 0.84rem;
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .checkbox-row input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--accent);
+      cursor: pointer;
+      margin: 0;
+    }
+
+    /* Result Conclusion Card */
+    .verdict-card {
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      border: 1px solid var(--tie-border);
+      background: var(--tie-bg);
+      box-shadow: var(--shadow-md);
+      transition: background-color var(--transition), border-color var(--transition);
+    }
+
+    .verdict-card.mode-loan {
+      background: var(--win-loan-bg);
+      border-color: var(--win-loan-border);
+    }
+
+    .verdict-card.mode-cancel {
+      background: var(--win-cancel-bg);
+      border-color: var(--win-cancel-border);
+    }
+
+    .verdict-card.mode-tie {
+      background: var(--tie-bg);
+      border-color: var(--tie-border);
+    }
+
+    .verdict-eyebrow {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .mode-loan .verdict-eyebrow { color: var(--win-loan-text); }
+    .mode-cancel .verdict-eyebrow { color: var(--win-cancel-text); }
+    .mode-tie .verdict-eyebrow { color: var(--tie-text); }
+
+    .verdict-headline {
+      margin: 0;
+      font-size: 1.28rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.4;
+      color: var(--text-primary);
+    }
+
+    .verdict-diff-amount {
+      display: inline-block;
+    }
+
+    .mode-loan .verdict-diff-amount { color: var(--win-loan-strong); }
+    .mode-cancel .verdict-diff-amount { color: var(--win-cancel-strong); }
+
+    .breakeven-box {
+      margin-top: 16px;
+      padding: 13px 15px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-default);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .breakeven-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .breakeven-value {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      letter-spacing: -0.015em;
+    }
+
+    .breakeven-note {
+      font-size: 0.79rem;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    /* Visual Bar Comparison */
+    .bar-compare {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-default);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .bar-item {
+      display: grid;
+      grid-template-columns: 96px 1fr 94px;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.8rem;
+    }
+
+    .bar-label {
+      color: var(--text-secondary);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .bar-track {
+      height: 10px;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-default);
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .bar-fill.maturity { background: linear-gradient(90deg, #0066B3, #00A0E9); }
+    .bar-fill.loan { background: var(--win-loan-strong); }
+    .bar-fill.cancel { background: var(--win-cancel-strong); }
+
+    .bar-val {
+      text-align: right;
+      font-weight: 700;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    /* Verdict Save Row */
+    .verdict-save-row {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-default);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .save-memo-input {
+      flex: 1;
+      min-width: 0;
+      height: 40px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-default);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.84rem;
+      outline: none;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .save-memo-input::placeholder {
+      color: var(--placeholder-color);
+      opacity: 1;
+    }
+
+    .save-memo-input:focus {
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 3px var(--mg-sky-soft);
+    }
+
+    .save-calc-btn {
+      height: 40px;
+      padding: 0 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color var(--transition), border-color var(--transition), color var(--transition), transform 0.1s ease;
+    }
+
+    .save-calc-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .save-calc-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.87rem;
+      min-width: 420px;
+    }
+
+    .compare-table th,
+    .compare-table td {
+      padding: 12px 10px;
+      border-bottom: 1px solid var(--border-default);
+      text-align: right;
+      vertical-align: middle;
+    }
+
+    .compare-table th:first-child,
+    .compare-table td:first-child {
+      text-align: left;
+      padding-left: 4px;
+      color: var(--text-secondary);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .compare-table thead th {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      border-bottom: 1px solid var(--border-strong);
+      padding-top: 4px;
+      padding-bottom: 10px;
+    }
+
+    .compare-table thead th.col-win-loan { color: var(--win-loan-strong); }
+    .compare-table thead th.col-win-cancel { color: var(--win-cancel-strong); }
+
+    .compare-table tbody td {
+      font-weight: 600;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    .compare-table td.muted-cell {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .compare-table td.neg-cell {
+      color: var(--warn-text);
+    }
+
+    .compare-table tr.summary-row td {
+      border-bottom: 1px solid var(--border-default);
+      border-top: 2px solid var(--border-strong);
+      padding-top: 14px;
+      padding-bottom: 12px;
+      font-size: 0.94rem;
+      font-weight: 800;
+    }
+
+    .compare-table tr.summary-row td:first-child {
+      color: var(--text-primary);
+    }
+
+    .compare-table tr.summary-row td.win-loan-cell { color: var(--win-loan-strong); }
+    .compare-table tr.summary-row td.win-cancel-cell { color: var(--win-cancel-strong); }
+
+    .compare-table tr.total-row td {
+      border-bottom: none;
+      padding-top: 12px;
+      padding-bottom: 4px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .compare-table td.wrap-label {
+      white-space: normal;
+      line-height: 1.3;
+      color: var(--text-primary);
+    }
+
+    .sub-rate {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+
+    /* Copy Button & Disclaimer */
+    .copy-section {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .primary-btn {
+      width: 100%;
+      height: 48px;
+      border: none;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, #0066B3 0%, #0082D1 100%);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 3px 10px rgba(0, 102, 179, 0.22);
+      transition: filter var(--transition), transform 0.1s ease, background var(--transition);
+    }
+
+    .primary-btn:hover {
+      filter: brightness(1.06);
+    }
+
+    .primary-btn:active {
+      transform: scale(0.99);
+    }
+
+    .primary-btn.copied {
+      background: var(--win-loan-strong);
+      filter: none;
+    }
+
+    .disclaimer-box {
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-default);
+      border-left: 3px solid var(--mg-sky);
+    }
+
+    .disclaimer {
+      margin: 0;
+      font-size: 0.77rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    /* Recent Calculation History Section */
+    .history-wrapper {
+      max-width: 1200px;
+      margin: 24px auto 0;
+      padding: 0 20px;
+    }
+
+    .history-header-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .history-count-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-default);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .clear-all-btn {
+      border: 1px solid var(--border-default);
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color var(--transition), color var(--transition), border-color var(--transition);
+    }
+
+    .clear-all-btn:hover:not(:disabled) {
+      color: var(--warn-text);
+      border-color: var(--warn-border);
+      background: var(--warn-bg);
+    }
+
+    .clear-all-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .history-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .history-empty {
+      padding: 24px 16px;
+      text-align: center;
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      line-height: 1.5;
+    }
+
+    .history-card {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 15px;
+      border-radius: var(--radius-md);
+      background: var(--bg-input);
+      border: 1px solid var(--border-default);
+      cursor: pointer;
+      text-align: left;
+      transition: border-color var(--transition), background-color var(--transition), transform 0.12s ease, box-shadow var(--transition);
+    }
+
+    .history-card:hover {
+      border-color: var(--accent);
+      background: var(--bg-surface);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .history-card:active {
+      transform: scale(0.995);
+    }
+
+    .history-card:focus-visible {
+      outline: 2px solid var(--border-focus);
+      outline-offset: 2px;
+    }
+
+    .history-card-body {
+      min-width: 0;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .history-card-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .history-card-title {
+      font-size: 0.91rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.35;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .history-card-sub {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      line-height: 1.4;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .history-verdict-pill {
+      display: inline-flex;
+      align-items: center;
+      align-self: flex-start;
+      margin-top: 2px;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .history-verdict-pill.is-loan {
+      background: var(--win-loan-bg);
+      color: var(--win-loan-text);
+      border: 1px solid var(--win-loan-border);
+    }
+
+    .history-verdict-pill.is-cancel {
+      background: var(--win-cancel-bg);
+      color: var(--win-cancel-text);
+      border: 1px solid var(--win-cancel-border);
+    }
+
+    .history-verdict-pill.is-tie {
+      background: var(--tie-bg);
+      color: var(--tie-text);
+      border: 1px solid var(--tie-border);
+    }
+
+    .history-delete-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background-color var(--transition), color var(--transition), border-color var(--transition);
+    }
+
+    .history-delete-btn:hover {
+      color: var(--warn-text);
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+    }
+
+    /* Mobile Sticky Verdict Bar */
+    .mobile-sticky-bar {
+      display: none;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--text-primary);
+      color: var(--bg-surface);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 60;
+      box-shadow: var(--shadow-md);
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 960px) {
+      .container {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+
+      .results-column {
+        position: static;
+      }
+
+      .history-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .mobile-sticky-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 40;
+        padding: 11px 16px;
+        background: var(--bg-surface);
+        border-top: 1px solid var(--border-default);
+        box-shadow: 0 -4px 16px rgba(10, 38, 71, 0.09);
+      }
+
+      .mobile-sticky-text {
+        font-size: 0.84rem;
+        font-weight: 700;
+        color: var(--text-primary);
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .mobile-sticky-jump {
+        border: none;
+        background: var(--accent-soft);
+        color: var(--accent);
+        font-family: inherit;
+        font-size: 0.78rem;
+        font-weight: 700;
+        padding: 6px 11px;
+        border-radius: 6px;
+        cursor: pointer;
+        flex-shrink: 0;
+      }
+
+      body {
+        padding-bottom: 84px;
+      }
+
+      .toast {
+        bottom: 68px;
+        max-width: calc(100vw - 28px);
+        white-space: normal;
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .header-inner {
+        padding: 11px 14px;
+        gap: 10px;
+      }
+
+      .mg-logo-svg {
+        width: 36px;
+        height: 36px;
+        border-radius: 9px;
+      }
+
+      .title-group h1 {
+        font-size: 1rem;
+      }
+
+      .brand-badge {
+        display: none;
+      }
+
+      .title-group p {
+        font-size: 0.71rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .container,
+      .history-wrapper {
+        padding: 0 14px;
+        margin-top: 16px;
+      }
+
+      .card,
+      .verdict-card {
+        padding: 16px;
+        border-radius: 14px;
+      }
+
+      .form-row-2 {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .elapsed-grid {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .mg-rate-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .verdict-headline {
+        font-size: 1.12rem;
+      }
+
+      .verdict-save-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .save-memo-input {
+        flex: none;
+        width: 100%;
+        height: 40px;
+      }
+
+      .save-calc-btn {
+        width: 100%;
+      }
+
+      .bar-item {
+        grid-template-columns: 78px 1fr 82px;
+        gap: 8px;
+        font-size: 0.76rem;
+      }
+
+      .compare-table {
+        font-size: 0.72rem;
+        min-width: 0;
+        letter-spacing: -0.025em;
+      }
+
+      .compare-table thead th {
+        font-size: 0.69rem;
+        line-height: 1.25;
+      }
+
+      .compare-table th,
+      .compare-table td {
+        padding: 9px 2px;
+      }
+
+      .compare-table th:first-child,
+      .compare-table td:first-child {
+        padding-left: 0;
+        padding-right: 4px;
+        white-space: normal;
+        line-height: 1.25;
+        width: 58px;
+        font-size: 0.69rem;
+      }
+
+      .compare-table tr.summary-row td {
+        font-size: 0.74rem;
+      }
+
+      .compare-table tr.total-row td {
+        font-size: 0.71rem;
+      }
+
+      .compare-table td.wrap-label {
+        font-size: 0.67rem;
+      }
+
+      .icon-btn {
+        padding: 0 9px;
+      }
+
+      .icon-btn span.btn-label {
+        display: none;
+      }
+
+      .icon-btn.reset-btn span.btn-label {
+        display: inline;
+        font-size: 0.76rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand-top-stripe" aria-hidden="true"></div>
+    <div class="header-inner">
+      <div class="brand-lockup">
+        <!-- MG 새마을금고 스타일 인라인 SVG 심볼 로고 -->
+        <svg class="mg-logo-svg" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="MG 신목동새마을금고 로고">
+          <defs>
+            <linearGradient id="mgHeaderBg" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#0076CC" />
+              <stop offset="55%" stop-color="#0066B3" />
+              <stop offset="100%" stop-color="#00447E" />
+            </linearGradient>
+            <linearGradient id="mgHeaderSky" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#69D7FF" />
+              <stop offset="100%" stop-color="#00A0E9" />
+            </linearGradient>
+          </defs>
+          <rect width="64" height="64" rx="15" fill="url(#mgHeaderBg)" />
+          <circle cx="52" cy="12" r="16" fill="#00A0E9" fill-opacity="0.18" />
+          <path d="M 14 31 A 18 18 0 0 1 46.5 21" fill="none" stroke="url(#mgHeaderSky)" stroke-width="4.2" stroke-linecap="round" />
+          <path d="M 50 33 A 18 18 0 0 1 17.5 43" fill="none" stroke="#FFFFFF" stroke-opacity="0.92" stroke-width="3.2" stroke-linecap="round" />
+          <circle cx="48.5" cy="24.5" r="2.3" fill="#69D7FF" />
+          <circle cx="32" cy="32" r="13.5" fill="#005296" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1" />
+          <text x="32" y="36.6" text-anchor="middle" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, 'Noto Sans KR', Arial, sans-serif" font-size="13.5" font-weight="900" letter-spacing="-0.6">MG</text>
+        </svg>
+        <div class="title-group">
+          <div class="title-row">
+            <h1>신목동새마을금고</h1>
+            <span class="brand-badge">MG 창구 상담용</span>
+          </div>
+          <p>예적금 중도해지 vs 범위내대출 비교 계산기</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" id="resetBtn" class="icon-btn reset-btn" title="모든 입력값 초기화" aria-label="초기화">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+            <path d="M3 3v5h5" />
+          </svg>
+          <span class="btn-label">초기화</span>
+        </button>
+        <button type="button" id="themeToggleBtn" class="icon-btn" title="다크/라이트 모드 전환" aria-label="다크/라이트 모드 전환">
+          <svg id="themeIconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+          <svg id="themeIconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+          <span id="themeLabel" class="btn-label">다크 모드</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Left Column: Input Forms -->
+    <div class="column inputs-column">
+      <!-- A. 예적금 정보 -->
+      <section class="card" aria-labelledby="sectionATitle">
+        <div class="card-header">
+          <h2 id="sectionATitle" class="card-title">
+            <span class="section-tag">A</span>
+            예적금 정보
+          </h2>
+          <span class="policy-badge">신목동MG 중도해지율 자동적용</span>
+        </div>
+
+        <div class="form-stack">
+          <!-- 상품 유형 -->
+          <div class="field">
+            <span class="field-label">상품 유형</span>
+            <div class="segmented" role="group" aria-label="상품 유형 선택">
+              <button type="button" id="typeDepositBtn" class="active" data-product="deposit" aria-pressed="true">정기예금</button>
+              <button type="button" id="typeSavingsBtn" data-product="savings" aria-pressed="false">정기적금</button>
+            </div>
+          </div>
+
+          <!-- 가입 금액 -->
+          <div class="field">
+            <div class="field-label-row">
+              <label for="principalInput" id="principalLabel" class="field-label">예치 원금 (원)</label>
+              <span id="principalKoreanHint" class="field-hint tabular">0원</span>
+            </div>
+            <div class="input-wrap">
+              <input type="text" id="principalInput" class="input-control has-suffix" inputmode="numeric" value="" placeholder="예: 30,000,000" autocomplete="off" />
+              <span class="input-suffix">원</span>
+            </div>
+            <div class="quick-row">
+              <button type="button" class="chip-btn" data-add-principal="100000">+10만</button>
+              <button type="button" class="chip-btn" data-add-principal="1000000">+100만</button>
+              <button type="button" class="chip-btn" data-add-principal="5000000">+500만</button>
+              <button type="button" class="chip-btn" data-add-principal="10000000">+1,000만</button>
+              <button type="button" class="chip-btn" id="clearPrincipalBtn">0원</button>
+            </div>
+          </div>
+
+          <!-- 약정 연이자율 -->
+          <div class="field">
+            <label for="contractRateInput" class="field-label">약정 연이자율 (%)</label>
+            <div class="input-wrap">
+              <input type="number" id="contractRateInput" class="input-control has-suffix" value="" placeholder="예: 3.50" min="0" max="100" step="0.01" />
+              <span class="input-suffix">%</span>
+            </div>
+            <div class="preset-control-row">
+              <div class="preset-grid-5" role="group" aria-label="약정 연이자율 프리셋">
+                <button type="button" class="chip-btn" data-contract-preset="2.5" aria-pressed="false">2.5%</button>
+                <button type="button" class="chip-btn" data-contract-preset="3.0" aria-pressed="false">3.0%</button>
+                <button type="button" class="chip-btn" data-contract-preset="3.5" aria-pressed="false">3.5%</button>
+                <button type="button" class="chip-btn" data-contract-preset="4.0" aria-pressed="false">4.0%</button>
+                <button type="button" class="chip-btn" data-contract-preset="4.5" aria-pressed="false">4.5%</button>
+              </div>
+              <div class="stepper-pair" role="group" aria-label="약정 연이자율 미세 조정">
+                <button type="button" class="chip-btn" id="contractRateMinusBtn" data-contract-step="-0.1">-0.1%</button>
+                <button type="button" class="chip-btn" id="contractRatePlusBtn" data-contract-step="0.1">+0.1%</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 예금 신규일자 + 예금 기간(개월) -> 만기일자 자동 계산 -->
+          <div class="form-row-2">
+            <div class="field">
+              <label for="depositStartDateInput" class="field-label">예금 신규일자</label>
+              <input type="date" id="depositStartDateInput" class="input-control date-empty" value="" />
+            </div>
+            <div class="field">
+              <label for="totalMonthsInput" class="field-label">예금 기간 (개월)</label>
+              <div class="input-wrap">
+                <input type="number" id="totalMonthsInput" class="input-control has-suffix" value="" placeholder="예: 12" min="1" max="360" step="1" />
+                <span class="input-suffix">개월</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="preset-grid-4" role="group" aria-label="예금 기간 빠른 선택">
+            <button type="button" class="chip-btn" data-months-preset="6" aria-pressed="false">6개월</button>
+            <button type="button" class="chip-btn" data-months-preset="12" aria-pressed="false">12개월</button>
+            <button type="button" class="chip-btn" data-months-preset="24" aria-pressed="false">24개월</button>
+            <button type="button" class="chip-btn" data-months-preset="36" aria-pressed="false">36개월</button>
+          </div>
+
+          <div class="maturity-banner tabular">
+            <span>예금 만기일자 (자동 계산)</span>
+            <strong id="maturityDateDisplay">-</strong>
+          </div>
+
+          <!-- 대출 예정일자 (중도해지 기준일) -->
+          <div class="field">
+            <div class="field-label-row">
+              <label for="loanDateInput" class="field-label">대출 예정일자 <span class="field-hint">(중도해지 기준일)</span></label>
+            </div>
+            <div class="input-with-btn">
+              <input type="date" id="loanDateInput" class="input-control date-empty" value="" />
+              <button type="button" id="todayBtn" class="inline-action-btn" title="오늘 날짜 입력">오늘</button>
+            </div>
+
+            <!-- 자동 산출 경과기간 / 잔여기간 / 현재 납입원금 -->
+            <div class="elapsed-grid tabular">
+              <div class="elapsed-cell">
+                <span class="elapsed-cell-label">경과 기간</span>
+                <span id="elapsedPeriodText" class="elapsed-cell-value">-</span>
+                <span id="elapsedDaysSubText" class="elapsed-cell-sub">날짜 입력 시 산출</span>
+              </div>
+              <div class="elapsed-cell">
+                <span class="elapsed-cell-label">잔여 만기 기간</span>
+                <span id="remainingPeriodText" class="elapsed-cell-value">-</span>
+                <span id="remainingDaysSubText" class="elapsed-cell-sub">-</span>
+              </div>
+              <div class="elapsed-cell">
+                <span class="elapsed-cell-label">현재 납입 원금</span>
+                <span id="currentPaidPrincipalText" class="elapsed-cell-value">0원</span>
+                <span id="currentPaidSubText" class="elapsed-cell-sub">-</span>
+              </div>
+            </div>
+
+            <div id="dateOrderWarnBox" class="alert-box" role="alert">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z" />
+                <line x1="12" y1="9" x2="12" y2="13" />
+                <line x1="12" y1="17" x2="12.01" y2="17" />
+              </svg>
+              <span id="dateOrderWarnText">대출 예정일자가 예금 신규일자보다 이전입니다.</span>
+            </div>
+
+            <div id="elapsedOverWarnBox" class="alert-box" role="alert">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z" />
+                <line x1="12" y1="9" x2="12" y2="13" />
+                <line x1="12" y1="17" x2="12.01" y2="17" />
+              </svg>
+              <span>대출 예정일자가 예금 만기일 이후이므로 만기 기간 기준으로 산출되었습니다.</span>
+            </div>
+          </div>
+
+          <!-- 신목동새마을금고 중도해지이율 자동 산출 -->
+          <div class="mg-auto-box" aria-live="polite">
+            <div class="mg-auto-header">
+              <span class="mg-auto-title">중도해지 적용이율 (자동 산출)</span>
+              <span id="mgFinalEarlyRateBadge" class="mg-final-rate-pill is-waiting tabular">대기 중</span>
+            </div>
+
+            <div class="mg-rate-grid tabular">
+              <div class="mg-rate-item">
+                <span class="mg-rate-label">적용 구간</span>
+                <span id="mgTierLabelText" class="mg-rate-value">-</span>
+              </div>
+              <div class="mg-rate-item">
+                <span class="mg-rate-label">중도해지비율</span>
+                <span id="mgTierRatioText" class="mg-rate-value">-</span>
+              </div>
+              <div class="mg-rate-item">
+                <span class="mg-rate-label">최소이율 적용 여부</span>
+                <span id="mgMinAppliedText" class="mg-rate-value">-</span>
+              </div>
+              <div class="mg-rate-item">
+                <span class="mg-rate-label">최종 중도해지이율</span>
+                <span id="mgFinalRateText" class="mg-rate-value is-accent">-</span>
+              </div>
+            </div>
+
+            <div id="mgFormulaDetailText" class="mg-formula-note tabular">
+              예금 신규일자 · 예금 기간 · 약정이율 · 대출 예정일자를 입력하면 신목동새마을금고 규정에 따라 자동 산출됩니다.
+            </div>
+
+            <details class="tier-details">
+              <summary>신목동새마을금고 중도해지비율표 안내</summary>
+              <table class="tier-table tabular" aria-label="신목동새마을금고 중도해지비율표">
+                <thead>
+                  <tr>
+                    <th scope="col">경과 기간 구간</th>
+                    <th scope="col">중도해지비율</th>
+                    <th scope="col">최소이율</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr data-tier-row="t0">
+                    <td>0개월 이상 ~ 1개월 미만</td>
+                    <td>0.00%</td>
+                    <td>0.10%</td>
+                  </tr>
+                  <tr data-tier-row="t1">
+                    <td>1개월 이상 ~ 3개월 미만</td>
+                    <td>40.00%</td>
+                    <td>0.10%</td>
+                  </tr>
+                  <tr data-tier-row="t2">
+                    <td>3개월 이상 ~ 6개월 미만</td>
+                    <td>50.00%</td>
+                    <td>0.50%</td>
+                  </tr>
+                  <tr data-tier-row="t3">
+                    <td>6개월 이상 ~ 9개월 미만</td>
+                    <td>60.00%</td>
+                    <td>0.50%</td>
+                  </tr>
+                  <tr data-tier-row="t4">
+                    <td>9개월 이상 ~ 11개월 미만</td>
+                    <td>70.00%</td>
+                    <td>0.50%</td>
+                  </tr>
+                  <tr data-tier-row="t5">
+                    <td>11개월 이상</td>
+                    <td>80.00%</td>
+                    <td>0.50%</td>
+                  </tr>
+                </tbody>
+              </table>
+              <div class="tier-formula-box">
+                · 계산이율 = 약정기본이율 × (중도해지비율 ÷ 100) × (경과월수 ÷ 계약월수)<br />
+                · 최종 중도해지이율 = MAX(계산이율, 최소이율)
+              </div>
+            </details>
+          </div>
+
+          <!-- 과세 구분 -->
+          <div class="field">
+            <label for="taxTypeSelect" class="field-label">과세 구분</label>
+            <select id="taxTypeSelect" class="select-control">
+              <option value="0.154" selected>일반과세 (15.4%)</option>
+              <option value="0.014">세금우대 - 소득기준 충족 (1.4% 농특세)</option>
+              <option value="0.059">세금우대 - 소득기준 미충족 2026년 기준 (5.9%)</option>
+              <option value="0.095">세금우대 - 소득기준 미충족 2027년 기준 (9.5%)</option>
+              <option value="0">비과세 (0%)</option>
+            </select>
+            <label class="checkbox-row" for="earlyNormalTaxCheck">
+              <input type="checkbox" id="earlyNormalTaxCheck" checked />
+              <span>중도해지 시 일반과세(15.4%) 적용</span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- B. 범위내대출 정보 -->
+      <section class="card" aria-labelledby="sectionBTitle">
+        <div class="card-header">
+          <h2 id="sectionBTitle" class="card-title">
+            <span class="section-tag">B</span>
+            범위내대출 정보
+          </h2>
+          <span class="policy-badge">+2.0%p · 만기일시상환 고정</span>
+        </div>
+
+        <div class="form-stack">
+          <!-- 범위내대출 신청 금액 -->
+          <div class="field">
+            <div class="field-label-row">
+              <label for="loanAmountInput" class="field-label">범위내대출 신청 금액 (원)</label>
+              <span id="loanAmountKoreanHint" class="field-hint tabular">0원</span>
+            </div>
+            <div class="input-wrap">
+              <input type="text" id="loanAmountInput" class="input-control has-suffix" inputmode="numeric" value="" placeholder="예: 10,000,000" autocomplete="off" />
+              <span class="input-suffix">원</span>
+            </div>
+            <div class="quick-row">
+              <button type="button" class="chip-btn" data-add-loan="1000000">+100만</button>
+              <button type="button" class="chip-btn" data-add-loan="5000000">+500만</button>
+              <button type="button" class="chip-btn" data-add-loan="10000000">+1,000만</button>
+              <button type="button" class="chip-btn" id="clearLoanAmountBtn">0원</button>
+            </div>
+            <div class="preset-grid-3" role="group" aria-label="납입원금 대비 대출금액 빠른 입력">
+              <button type="button" class="chip-btn accent-chip" id="loanLimit90Btn">납입원금 90%</button>
+              <button type="button" class="chip-btn accent-chip" id="loanLimit95Btn">95% (인터넷)</button>
+              <button type="button" class="chip-btn accent-chip" id="loanLimit100Btn">100% (창구)</button>
+            </div>
+            <div id="loanLimitInfoHint" class="loan-limit-hint tabular">현재 납입 원금 기준 · 90%: 0원 / 95%(인터넷): 0원 / 100%(창구): 0원</div>
+          </div>
+
+          <!-- 대출 적용금리 (+2.0%p 고정) & 상환방식 (만기일시상환 고정) -->
+          <div class="fixed-rate-panel tabular">
+            <div class="fixed-rate-top">
+              <span class="field-label">적용 대출금리 (가산금리 +2.0%p 고정)</span>
+              <span id="finalLoanRateText" class="fixed-rate-value">-</span>
+            </div>
+            <div class="fixed-rate-sub">
+              <span id="loanRateBreakdown">약정기본이율 입력 시 자동 산출 (약정 + 2.00%p)</span>
+              <span>상환방식: <strong>만기일시상환 고정</strong></span>
+            </div>
+          </div>
+
+          <!-- 대출 사용기간 <-> 대출상환예정일 양방향 자동 연동 -->
+          <div class="loan-period-group">
+            <div class="field">
+              <div class="field-label-row">
+                <label for="loanDaysInput" class="field-label">대출 사용기간 (일)</label>
+                <span class="field-hint">사용기간 또는 상환예정일 중 하나만 입력</span>
+              </div>
+              <div class="input-wrap">
+                <input type="number" id="loanDaysInput" class="input-control has-suffix" value="" placeholder="예: 120" min="0" max="10000" step="1" />
+                <span class="input-suffix">일</span>
+              </div>
+              <div class="preset-grid-4" role="group" aria-label="대출 사용기간 빠른 선택">
+                <button type="button" class="chip-btn" data-loan-days-preset="30" aria-pressed="false">30일</button>
+                <button type="button" class="chip-btn" data-loan-days-preset="60" aria-pressed="false">60일</button>
+                <button type="button" class="chip-btn" data-loan-days-preset="90" aria-pressed="false">90일</button>
+                <button type="button" class="chip-btn" data-loan-days-preset="180" aria-pressed="false">180일</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="loanRepayDateInput" class="field-label">대출상환예정일</label>
+              <div class="input-with-btn">
+                <input type="date" id="loanRepayDateInput" class="input-control date-empty" value="" />
+                <button type="button" id="matchMaturityBtn" class="inline-action-btn" title="예금 만기일로 자동 설정">예금만기일까지</button>
+              </div>
+            </div>
+
+            <div id="loanScheduleSummary" class="meta-bar tabular" style="display:none;">
+              <span>대출 예정 기간</span>
+              <strong id="loanScheduleSummaryText" class="highlight-val">-</strong>
+            </div>
+
+            <div id="loanRepayWarnBox" class="alert-box" role="alert">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z" />
+                <line x1="12" y1="9" x2="12" y2="13" />
+                <line x1="12" y1="17" x2="12.01" y2="17" />
+              </svg>
+              <span>대출상환예정일이 대출 예정일자보다 이전입니다. 날짜를 다시 확인해 주세요.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Right Column: Real-Time Results -->
+    <div id="resultsSection" class="column results-column">
+      <!-- 핵심 결론 카드 -->
+      <section id="verdictCard" class="verdict-card mode-tie" aria-live="polite">
+        <div id="verdictEyebrow" class="verdict-eyebrow">입력 대기</div>
+        <h2 id="verdictHeadline" class="verdict-headline tabular">
+          예적금과 범위내대출 조건을 입력하면 비교 결과가 표시됩니다
+        </h2>
+
+        <div class="breakeven-box">
+          <span class="breakeven-label">손익분기 최대 대출 기간 (현재 대출금액 · 만기일시상환 기준)</span>
+          <span id="breakevenValue" class="breakeven-value tabular">-</span>
+          <span id="breakevenNote" class="breakeven-note">예적금 원금, 약정이율, 날짜와 대출금액을 입력하면 손익분기 기간이 계산됩니다.</span>
+        </div>
+
+        <div class="bar-compare tabular" aria-label="최종 순수익 시각 비교">
+          <div class="bar-item">
+            <span class="bar-label">만기 유지</span>
+            <div class="bar-track"><div id="barMaturity" class="bar-fill maturity" style="width: 0%;"></div></div>
+            <span id="barMaturityVal" class="bar-val">0원</span>
+          </div>
+          <div class="bar-item">
+            <span class="bar-label">범위내대출</span>
+            <div class="bar-track"><div id="barLoan" class="bar-fill loan" style="width: 0%;"></div></div>
+            <span id="barLoanVal" class="bar-val">0원</span>
+          </div>
+          <div class="bar-item">
+            <span class="bar-label">중도해지</span>
+            <div class="bar-track"><div id="barCancel" class="bar-fill cancel" style="width: 0%;"></div></div>
+            <span id="barCancelVal" class="bar-val">0원</span>
+          </div>
+        </div>
+
+        <div class="verdict-save-row">
+          <input
+            type="text"
+            id="saveMemoInput"
+            class="save-memo-input"
+            maxlength="40"
+            placeholder="메모 입력 (선택 · 미입력 시 자동 제목)"
+            aria-label="계산 저장 메모"
+          />
+          <button type="button" id="saveCalcBtn" class="save-calc-btn">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" />
+              <polyline points="17 21 17 13 7 13 7 21" />
+              <polyline points="7 3 7 8 15 8" />
+            </svg>
+            <span>현재 계산 저장하기</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 상세 비교표 -->
+      <section class="card" aria-labelledby="compareTableTitle">
+        <div class="card-header">
+          <h2 id="compareTableTitle" class="card-title">한눈에 보는 상세 비교표</h2>
+          <span class="field-hint">단위: 원</span>
+        </div>
+
+        <div class="table-wrap">
+          <table class="compare-table tabular">
+            <thead>
+              <tr>
+                <th scope="col">항목</th>
+                <th scope="col">만기 유지 시</th>
+                <th scope="col" id="thCancel">중도해지 시</th>
+                <th scope="col" id="thLoan">범위내대출 이용 시</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>세전이자</td>
+                <td id="tblMatPre">0원</td>
+                <td id="tblCanPre">0원</td>
+                <td id="tblLoanPre">0원</td>
+              </tr>
+              <tr>
+                <td>이자소득세(세금)</td>
+                <td id="tblMatTax">0원</td>
+                <td id="tblCanTax">0원</td>
+                <td id="tblLoanTax">0원</td>
+              </tr>
+              <tr>
+                <td>세후이자</td>
+                <td id="tblMatAfter">0원</td>
+                <td id="tblCanAfter">0원</td>
+                <td id="tblLoanAfter">0원</td>
+              </tr>
+              <tr>
+                <td>대출이자</td>
+                <td class="muted-cell">-</td>
+                <td class="muted-cell">-</td>
+                <td id="tblLoanInterest" class="neg-cell">0원</td>
+              </tr>
+              <tr class="summary-row">
+                <td>최종 순수익</td>
+                <td id="tblMatNet">0원</td>
+                <td id="tblCanNet">0원</td>
+                <td id="tblLoanNet">0원</td>
+              </tr>
+              <tr class="total-row">
+                <td class="wrap-label">원금 포함 최종 수령 총액</td>
+                <td id="tblMatTotal">0원</td>
+                <td id="tblCanTotal">0원</td>
+                <td id="tblLoanTotal">0원</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 결과 요약 복사 & 안내 -->
+      <div class="copy-section">
+        <button type="button" id="copySummaryBtn" class="primary-btn">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+            <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+          </svg>
+          <span id="copyBtnText">결과 요약 복사하기</span>
+        </button>
+        <div class="disclaimer-box">
+          <p class="disclaimer">
+            ※ 본 계산 결과는 신목동새마을금고 창구 상담 참고용이며, 실제 해지이자 및 대출금리는 가입 상품 약관 및 실행일 기준 규정에 따라 달라질 수 있습니다.
+          </p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- 최근 계산 내역 -->
+  <section id="historySection" class="history-wrapper" aria-labelledby="historySectionTitle">
+    <div class="card">
+      <div class="card-header">
+        <div class="history-header-left">
+          <h2 id="historySectionTitle" class="card-title">최근 계산 내역</h2>
+          <span id="historyCountBadge" class="history-count-badge">0 / 15</span>
+        </div>
+        <button type="button" id="clearAllHistoryBtn" class="clear-all-btn" disabled>전체 삭제</button>
+      </div>
+      <div id="historyEmpty" class="history-empty">
+        저장된 계산 내역이 없습니다. 상단 결과 카드에서 <strong>현재 계산 저장하기</strong>를 눌러 상담 조건을 기록해 보세요.
+      </div>
+      <div id="historyList" class="history-grid" style="display:none;"></div>
+    </div>
+  </section>
+
+  <!-- Mobile Sticky Verdict Bar -->
+  <div class="mobile-sticky-bar" aria-hidden="false">
+    <div id="mobileStickyText" class="mobile-sticky-text tabular">조건을 입력하면 비교 결과가 표시됩니다</div>
+    <button type="button" id="mobileJumpBtn" class="mobile-sticky-jump">비교표 보기</button>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const DAYS_PER_YEAR = 365;
+      const DAYS_PER_MONTH = DAYS_PER_YEAR / 12;
+      const MS_PER_DAY = 86400000;
+      const FIXED_SPREAD_RATE = 2.0; // 신목동새마을금고 범위내대출 가산금리 +2.0%p 고정
+      const HISTORY_STORAGE_KEY = 'shinmokdong_mg_calc_history_v1';
+      const THEME_STORAGE_KEY = 'shinmokdong_mg_calc_theme';
+      const HISTORY_MAX = 15;
+      const FOOTER_DISCLAIMER =
+        '※ 본 계산 결과는 신목동새마을금고 창구 상담 참고용이며, 실제 해지이자 및 대출금리는 가입 상품 약관 및 실행일 기준 규정에 따라 달라질 수 있습니다.';
+
+      // 신목동새마을금고 중도해지이율 고정 구간표
+      const MG_EARLY_TIERS = [
+        { id: 't0', minMonths: 0, maxMonths: 1, label: '0개월 이상 ~ 1개월 미만', ratioPct: 0.0, minRate: 0.10 },
+        { id: 't1', minMonths: 1, maxMonths: 3, label: '1개월 이상 ~ 3개월 미만', ratioPct: 40.0, minRate: 0.10 },
+        { id: 't2', minMonths: 3, maxMonths: 6, label: '3개월 이상 ~ 6개월 미만', ratioPct: 50.0, minRate: 0.50 },
+        { id: 't3', minMonths: 6, maxMonths: 9, label: '6개월 이상 ~ 9개월 미만', ratioPct: 60.0, minRate: 0.50 },
+        { id: 't4', minMonths: 9, maxMonths: 11, label: '9개월 이상 ~ 11개월 미만', ratioPct: 70.0, minRate: 0.50 },
+        { id: 't5', minMonths: 11, maxMonths: Infinity, label: '11개월 이상', ratioPct: 80.0, minRate: 0.50 }
+      ];
+
+      const state = {
+        productType: 'deposit', // 'deposit' | 'savings'
+        savedAmounts: {
+          deposit: 0,
+          savings: 0
+        },
+        loanPeriodSource: null, // 'days' | 'date' | null
+        lastSummaryText: '',
+        lastSnapshot: null
+      };
+
+      const el = {
+        resetBtn: document.getElementById('resetBtn'),
+        themeToggleBtn: document.getElementById('themeToggleBtn'),
+        themeIconSun: document.getElementById('themeIconSun'),
+        themeIconMoon: document.getElementById('themeIconMoon'),
+        themeLabel: document.getElementById('themeLabel'),
+
+        typeDepositBtn: document.getElementById('typeDepositBtn'),
+        typeSavingsBtn: document.getElementById('typeSavingsBtn'),
+        principalLabel: document.getElementById('principalLabel'),
+        principalInput: document.getElementById('principalInput'),
+        principalKoreanHint: document.getElementById('principalKoreanHint'),
+        clearPrincipalBtn: document.getElementById('clearPrincipalBtn'),
+
+        contractRateInput: document.getElementById('contractRateInput'),
+        contractPresetBtns: document.querySelectorAll('[data-contract-preset]'),
+        contractStepBtns: document.querySelectorAll('[data-contract-step]'),
+
+        depositStartDateInput: document.getElementById('depositStartDateInput'),
+        totalMonthsInput: document.getElementById('totalMonthsInput'),
+        monthsPresetBtns: document.querySelectorAll('[data-months-preset]'),
+        maturityDateDisplay: document.getElementById('maturityDateDisplay'),
+
+        loanDateInput: document.getElementById('loanDateInput'),
+        todayBtn: document.getElementById('todayBtn'),
+        elapsedPeriodText: document.getElementById('elapsedPeriodText'),
+        elapsedDaysSubText: document.getElementById('elapsedDaysSubText'),
+        remainingPeriodText: document.getElementById('remainingPeriodText'),
+        remainingDaysSubText: document.getElementById('remainingDaysSubText'),
+        currentPaidPrincipalText: document.getElementById('currentPaidPrincipalText'),
+        currentPaidSubText: document.getElementById('currentPaidSubText'),
+        dateOrderWarnBox: document.getElementById('dateOrderWarnBox'),
+        dateOrderWarnText: document.getElementById('dateOrderWarnText'),
+        elapsedOverWarnBox: document.getElementById('elapsedOverWarnBox'),
+
+        mgFinalEarlyRateBadge: document.getElementById('mgFinalEarlyRateBadge'),
+        mgTierLabelText: document.getElementById('mgTierLabelText'),
+        mgTierRatioText: document.getElementById('mgTierRatioText'),
+        mgMinAppliedText: document.getElementById('mgMinAppliedText'),
+        mgFinalRateText: document.getElementById('mgFinalRateText'),
+        mgFormulaDetailText: document.getElementById('mgFormulaDetailText'),
+        tierRows: document.querySelectorAll('[data-tier-row]'),
+
+        taxTypeSelect: document.getElementById('taxTypeSelect'),
+        earlyNormalTaxCheck: document.getElementById('earlyNormalTaxCheck'),
+
+        loanAmountInput: document.getElementById('loanAmountInput'),
+        loanAmountKoreanHint: document.getElementById('loanAmountKoreanHint'),
+        clearLoanAmountBtn: document.getElementById('clearLoanAmountBtn'),
+        loanLimit90Btn: document.getElementById('loanLimit90Btn'),
+        loanLimit95Btn: document.getElementById('loanLimit95Btn'),
+        loanLimit100Btn: document.getElementById('loanLimit100Btn'),
+        loanLimitInfoHint: document.getElementById('loanLimitInfoHint'),
+
+        finalLoanRateText: document.getElementById('finalLoanRateText'),
+        loanRateBreakdown: document.getElementById('loanRateBreakdown'),
+
+        loanDaysInput: document.getElementById('loanDaysInput'),
+        loanDaysPresetBtns: document.querySelectorAll('[data-loan-days-preset]'),
+        loanRepayDateInput: document.getElementById('loanRepayDateInput'),
+        matchMaturityBtn: document.getElementById('matchMaturityBtn'),
+        loanScheduleSummary: document.getElementById('loanScheduleSummary'),
+        loanScheduleSummaryText: document.getElementById('loanScheduleSummaryText'),
+        loanRepayWarnBox: document.getElementById('loanRepayWarnBox'),
+
+        verdictCard: document.getElementById('verdictCard'),
+        verdictEyebrow: document.getElementById('verdictEyebrow'),
+        verdictHeadline: document.getElementById('verdictHeadline'),
+        breakevenValue: document.getElementById('breakevenValue'),
+        breakevenNote: document.getElementById('breakevenNote'),
+
+        barMaturity: document.getElementById('barMaturity'),
+        barLoan: document.getElementById('barLoan'),
+        barCancel: document.getElementById('barCancel'),
+        barMaturityVal: document.getElementById('barMaturityVal'),
+        barLoanVal: document.getElementById('barLoanVal'),
+        barCancelVal: document.getElementById('barCancelVal'),
+
+        saveMemoInput: document.getElementById('saveMemoInput'),
+        saveCalcBtn: document.getElementById('saveCalcBtn'),
+        historyCountBadge: document.getElementById('historyCountBadge'),
+        clearAllHistoryBtn: document.getElementById('clearAllHistoryBtn'),
+        historyEmpty: document.getElementById('historyEmpty'),
+        historyList: document.getElementById('historyList'),
+
+        thCancel: document.getElementById('thCancel'),
+        thLoan: document.getElementById('thLoan'),
+        tblMatPre: document.getElementById('tblMatPre'),
+        tblCanPre: document.getElementById('tblCanPre'),
+        tblLoanPre: document.getElementById('tblLoanPre'),
+        tblMatTax: document.getElementById('tblMatTax'),
+        tblCanTax: document.getElementById('tblCanTax'),
+        tblLoanTax: document.getElementById('tblLoanTax'),
+        tblMatAfter: document.getElementById('tblMatAfter'),
+        tblCanAfter: document.getElementById('tblCanAfter'),
+        tblLoanAfter: document.getElementById('tblLoanAfter'),
+        tblLoanInterest: document.getElementById('tblLoanInterest'),
+        tblMatNet: document.getElementById('tblMatNet'),
+        tblCanNet: document.getElementById('tblCanNet'),
+        tblLoanNet: document.getElementById('tblLoanNet'),
+        tblMatTotal: document.getElementById('tblMatTotal'),
+        tblCanTotal: document.getElementById('tblCanTotal'),
+        tblLoanTotal: document.getElementById('tblLoanTotal'),
+
+        copySummaryBtn: document.getElementById('copySummaryBtn'),
+        copyBtnText: document.getElementById('copyBtnText'),
+        mobileStickyText: document.getElementById('mobileStickyText'),
+        mobileJumpBtn: document.getElementById('mobileJumpBtn'),
+        resultsSection: document.getElementById('resultsSection'),
+        toast: document.getElementById('toast')
+      };
+
+      /* ---------- Date Utilities (UTC Midnight Safe) ---------- */
+      function parseISODate(str) {
+        if (!str || typeof str !== 'string') return null;
+        const m = str.trim().match(/^(\d{4})-(\d{2})-(\d{2})$/);
+        if (!m) return null;
+        const y = Number(m[1]);
+        const mo = Number(m[2]);
+        const d = Number(m[3]);
+        const dt = new Date(Date.UTC(y, mo - 1, d));
+        if (
+          dt.getUTCFullYear() !== y ||
+          dt.getUTCMonth() !== mo - 1 ||
+          dt.getUTCDate() !== d
+        ) {
+          return null;
+        }
+        return { y, m: mo, d, ms: dt.getTime() };
+      }
+
+      function formatISODate(obj) {
+        if (!obj) return '';
+        const pad = (n) => String(n).padStart(2, '0');
+        return `${obj.y}-${pad(obj.m)}-${pad(obj.d)}`;
+      }
+
+      function getTodayISODate() {
+        const now = new Date();
+        const pad = (n) => String(n).padStart(2, '0');
+        return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+      }
+
+      function addMonthsISO(dateObj, months) {
+        if (!dateObj || !Number.isFinite(months)) return null;
+        const totalM = (dateObj.m - 1) + Math.round(months);
+        const y = dateObj.y + Math.floor(totalM / 12);
+        const m0 = ((totalM % 12) + 12) % 12;
+        const lastDay = new Date(Date.UTC(y, m0 + 1, 0)).getUTCDate();
+        const d = Math.min(dateObj.d, lastDay);
+        return { y, m: m0 + 1, d, ms: Date.UTC(y, m0, d) };
+      }
+
+      function addDaysISO(dateObj, days) {
+        if (!dateObj || !Number.isFinite(days)) return null;
+        const dt = new Date(dateObj.ms + Math.round(days) * MS_PER_DAY);
+        return {
+          y: dt.getUTCFullYear(),
+          m: dt.getUTCMonth() + 1,
+          d: dt.getUTCDate(),
+          ms: dt.getTime()
+        };
+      }
+
+      function diffDaysISO(startObj, endObj) {
+        if (!startObj || !endObj) return null;
+        return Math.round((endObj.ms - startObj.ms) / MS_PER_DAY);
+      }
+
+      function calcCalendarSpan(startObj, endObj) {
+        if (!startObj || !endObj || endObj.ms < startObj.ms) return null;
+        let fullMonths = (endObj.y - startObj.y) * 12 + (endObj.m - startObj.m);
+        while (fullMonths > 0 && addMonthsISO(startObj, fullMonths).ms > endObj.ms) {
+          fullMonths -= 1;
+        }
+        while (addMonthsISO(startObj, fullMonths + 1).ms <= endObj.ms) {
+          fullMonths += 1;
+        }
+        const anchor = addMonthsISO(startObj, fullMonths);
+        const nextAnchor = addMonthsISO(startObj, fullMonths + 1);
+        const remDays = diffDaysISO(anchor, endObj);
+        const spanDays = Math.max(1, diffDaysISO(anchor, nextAnchor));
+        const totalDays = diffDaysISO(startObj, endObj);
+        const exactMonths = fullMonths + remDays / spanDays;
+        return { fullMonths, remDays, totalDays, exactMonths };
+      }
+
+      function formatSpanLabel(span) {
+        if (!span) return '-';
+        if (span.fullMonths === 0) return `${span.remDays}일`;
+        if (span.remDays === 0) return `${span.fullMonths}개월`;
+        return `${span.fullMonths}개월 ${span.remDays}일`;
+      }
+
+      function syncDateEmptyClass(inputEl) {
+        if (!inputEl) return;
+        inputEl.classList.toggle('date-empty', !inputEl.value);
+      }
+
+      /* ---------- Formatting Helpers ---------- */
+      function parseMoney(str) {
+        if (!str) return 0;
+        const cleaned = String(str).replace(/[^\d]/g, '');
+        if (!cleaned) return 0;
+        const num = Number(cleaned);
+        return Number.isFinite(num) ? num : 0;
+      }
+
+      function formatComma(num) {
+        const rounded = Math.round(num);
+        return rounded.toLocaleString('ko-KR');
+      }
+
+      function formatWon(num) {
+        return `${formatComma(num)}원`;
+      }
+
+      function formatSignedWon(num) {
+        const r = Math.round(num);
+        if (r < 0) return `-${Math.abs(r).toLocaleString('ko-KR')}원`;
+        return `${r.toLocaleString('ko-KR')}원`;
+      }
+
+      function formatKoreanUnit(amount) {
+        const val = Math.round(amount);
+        if (val === 0) return '0원';
+        const eok = Math.floor(val / 100000000);
+        const man = Math.floor((val % 100000000) / 10000);
+        const rem = val % 10000;
+        const parts = [];
+        if (eok > 0) parts.push(`${eok.toLocaleString('ko-KR')}억`);
+        if (man > 0) parts.push(`${man.toLocaleString('ko-KR')}만`);
+        if (rem > 0) parts.push(`${rem.toLocaleString('ko-KR')}`);
+        return `${parts.join(' ')}원`;
+      }
+
+      function formatMoneyInput(inputEl) {
+        const raw = parseMoney(inputEl.value);
+        inputEl.value = raw === 0 && inputEl.value.trim() === '' ? '' : raw.toLocaleString('ko-KR');
+        return raw;
+      }
+
+      function safeNum(val, min = 0) {
+        const n = parseFloat(val);
+        if (!Number.isFinite(n)) return min;
+        return Math.max(min, n);
+      }
+
+      let toastTimer = null;
+      function showToast(message) {
+        el.toast.textContent = message;
+        el.toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          el.toast.classList.remove('show');
+        }, 2200);
+      }
+
+      /* ---------- Theme Management ---------- */
+      function applyTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        const isDark = theme === 'dark';
+        el.themeIconSun.style.display = isDark ? 'block' : 'none';
+        el.themeIconMoon.style.display = isDark ? 'none' : 'block';
+        el.themeLabel.textContent = isDark ? '라이트 모드' : '다크 모드';
+        const themeColorMeta = document.getElementById('themeColorMeta');
+        if (themeColorMeta) {
+          themeColorMeta.setAttribute('content', isDark ? '#0e141d' : '#0066B3');
+        }
+        try {
+          localStorage.setItem(THEME_STORAGE_KEY, theme);
+        } catch (e) {}
+      }
+
+      function initTheme() {
+        let saved = null;
+        try {
+          saved = localStorage.getItem(THEME_STORAGE_KEY);
+        } catch (e) {}
+        if (saved === 'dark' || saved === 'light') {
+          applyTheme(saved);
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          applyTheme('dark');
+        } else {
+          applyTheme('light');
+        }
+      }
+
+      /* ---------- MG Financial Math Helpers ---------- */
+      function getMGEarlyTier(elapsedMonths) {
+        const m = Math.max(0, elapsedMonths);
+        for (let i = 0; i < MG_EARLY_TIERS.length; i++) {
+          const tier = MG_EARLY_TIERS[i];
+          if (m >= tier.minMonths && m < tier.maxMonths) {
+            return tier;
+          }
+        }
+        return MG_EARLY_TIERS[MG_EARLY_TIERS.length - 1];
+      }
+
+      function calcMGEarlyRate(contractRate, elapsedMonthsCapped, contractMonths) {
+        if (!Number.isFinite(contractRate) || contractRate <= 0) return null;
+        if (!Number.isFinite(elapsedMonthsCapped) || elapsedMonthsCapped < 0) return null;
+        if (!Number.isFinite(contractMonths) || contractMonths <= 0) return null;
+
+        const tier = getMGEarlyTier(elapsedMonthsCapped);
+        const calcRate = contractRate * (tier.ratioPct / 100) * (elapsedMonthsCapped / contractMonths);
+        const finalRate = Math.max(calcRate, tier.minRate);
+        const isMinApplied = calcRate < tier.minRate - 1e-12;
+
+        return {
+          tier,
+          calcRate,
+          minRate: tier.minRate,
+          finalRate,
+          isMinApplied
+        };
+      }
+
+      // 정기적금 경과월수 기준 월적수 합
+      function calcSavingsDepositMonthSum(elapsedMonths, totalMonths) {
+        const t = Math.max(0, Math.min(totalMonths, elapsedMonths));
+        if (t <= 0 || totalMonths <= 0) return 0;
+        let sum = 0;
+        const maxIdx = Math.min(totalMonths - 1, Math.floor(t));
+        for (let i = 0; i <= maxIdx; i++) {
+          const held = t - i;
+          if (held > 0) sum += held;
+        }
+        return sum;
+      }
+
+      // 만기일시상환(고정) 일할 대출이자 계산
+      function calcBulletLoanInterest(principal, annualRatePct, loanDays) {
+        if (principal <= 0 || annualRatePct <= 0 || loanDays <= 0) return 0;
+        return principal * (annualRatePct / 100) * (loanDays / DAYS_PER_YEAR);
+      }
+
+      // 손익분기 최대 대출 기간 (만기일시상환 기준)
+      function calcBreakEvenDays(interestGap, loanAmount, loanRatePct) {
+        if (interestGap <= 0) return { status: 'never', days: 0, months: 0 };
+        if (loanAmount <= 0 || loanRatePct <= 0) return { status: 'infinite', days: Infinity, months: Infinity };
+        const days = (interestGap * DAYS_PER_YEAR) / (loanAmount * (loanRatePct / 100));
+        return {
+          status: 'finite',
+          days,
+          months: days / DAYS_PER_MONTH
+        };
+      }
+
+      // 현재 납입 원금 (정기예금: 예치원금 / 정기적금: 월납입액 × 납입회차)
+      function getCurrentPaidPrincipal(productType, inputAmount, totalMonths, elapsedSpan) {
+        if (productType !== 'savings') {
+          return { paidPrincipal: inputAmount, paidMonths: 0 };
+        }
+        if (!elapsedSpan) {
+          return { paidPrincipal: 0, paidMonths: 0 };
+        }
+        const rawPaid = elapsedSpan.fullMonths > 0
+          ? elapsedSpan.fullMonths
+          : (elapsedSpan.totalDays > 0 ? 1 : 0);
+        const paidMonths = totalMonths > 0 ? Math.min(totalMonths, rawPaid) : rawPaid;
+        return {
+          paidPrincipal: inputAmount * paidMonths,
+          paidMonths
+        };
+      }
+
+      /* ---------- Date & Loan Period Sync ---------- */
+      function getComputedMaturityDate() {
+        const startObj = parseISODate(el.depositStartDateInput.value);
+        const hasMonths = el.totalMonthsInput.value.trim() !== '' && safeNum(el.totalMonthsInput.value, 0) > 0;
+        const totalMonths = hasMonths ? Math.round(safeNum(el.totalMonthsInput.value, 0)) : 0;
+        if (!startObj || totalMonths <= 0) return null;
+        return addMonthsISO(startObj, totalMonths);
+      }
+
+      function syncLoanPeriodPresets() {
+        const hasVal = el.loanDaysInput.value.trim() !== '';
+        const cur = hasVal ? safeNum(el.loanDaysInput.value, 0) : NaN;
+        el.loanDaysPresetBtns.forEach((btn) => {
+          const preset = Number(btn.getAttribute('data-loan-days-preset'));
+          const isActive = hasVal && Math.abs(cur - preset) < 1e-9;
+          btn.classList.toggle('active', isActive);
+          btn.setAttribute('aria-pressed', String(isActive));
+        });
+      }
+
+      function syncMonthsPresets() {
+        const hasVal = el.totalMonthsInput.value.trim() !== '';
+        const cur = hasVal ? safeNum(el.totalMonthsInput.value, 0) : NaN;
+        el.monthsPresetBtns.forEach((btn) => {
+          const preset = Number(btn.getAttribute('data-months-preset'));
+          const isActive = hasVal && Math.abs(cur - preset) < 1e-9;
+          btn.classList.toggle('active', isActive);
+          btn.setAttribute('aria-pressed', String(isActive));
+        });
+      }
+
+      function syncContractRatePresets() {
+        const hasVal = el.contractRateInput.value.trim() !== '';
+        const cur = hasVal ? Number(safeNum(el.contractRateInput.value, 0).toFixed(2)) : NaN;
+        el.contractPresetBtns.forEach((btn) => {
+          const preset = Number(btn.getAttribute('data-contract-preset'));
+          const isActive = hasVal && Math.abs(cur - preset) < 1e-9;
+          btn.classList.toggle('active', isActive);
+          btn.setAttribute('aria-pressed', String(isActive));
+        });
+      }
+
+      function syncLoanFromDays() {
+        state.loanPeriodSource = 'days';
+        const rawDaysStr = el.loanDaysInput.value.trim();
+        const loanDateObj = parseISODate(el.loanDateInput.value);
+
+        if (rawDaysStr === '') {
+          el.loanRepayDateInput.value = '';
+          syncDateEmptyClass(el.loanRepayDateInput);
+        } else if (loanDateObj) {
+          const days = Math.max(0, Math.round(safeNum(rawDaysStr, 0)));
+          const repayObj = addDaysISO(loanDateObj, days);
+          el.loanRepayDateInput.value = formatISODate(repayObj);
+          syncDateEmptyClass(el.loanRepayDateInput);
+        }
+        syncLoanPeriodPresets();
+        calculateAndRender();
+      }
+
+      function syncLoanFromRepayDate() {
+        state.loanPeriodSource = 'date';
+        syncDateEmptyClass(el.loanRepayDateInput);
+        const repayObj = parseISODate(el.loanRepayDateInput.value);
+        const loanDateObj = parseISODate(el.loanDateInput.value);
+
+        if (!repayObj) {
+          el.loanDaysInput.value = '';
+        } else if (loanDateObj) {
+          const d = diffDaysISO(loanDateObj, repayObj);
+          if (d >= 0) {
+            el.loanDaysInput.value = String(d);
+          } else {
+            el.loanDaysInput.value = '';
+          }
+        }
+        syncLoanPeriodPresets();
+        calculateAndRender();
+      }
+
+      function handleLoanStartDateChange() {
+        syncDateEmptyClass(el.loanDateInput);
+        const loanDateObj = parseISODate(el.loanDateInput.value);
+        if (loanDateObj) {
+          if (state.loanPeriodSource === 'date' && el.loanRepayDateInput.value) {
+            const repayObj = parseISODate(el.loanRepayDateInput.value);
+            if (repayObj) {
+              const d = diffDaysISO(loanDateObj, repayObj);
+              el.loanDaysInput.value = d >= 0 ? String(d) : '';
+            }
+          } else if (el.loanDaysInput.value.trim() !== '') {
+            const days = Math.max(0, Math.round(safeNum(el.loanDaysInput.value, 0)));
+            const repayObj = addDaysISO(loanDateObj, days);
+            el.loanRepayDateInput.value = formatISODate(repayObj);
+            syncDateEmptyClass(el.loanRepayDateInput);
+          } else if (el.loanRepayDateInput.value) {
+            const repayObj = parseISODate(el.loanRepayDateInput.value);
+            if (repayObj) {
+              const d = diffDaysISO(loanDateObj, repayObj);
+              el.loanDaysInput.value = d >= 0 ? String(d) : '';
+            }
+          }
+        }
+        syncLoanPeriodPresets();
+        calculateAndRender();
+      }
+
+      /* ---------- Main Calculation & Render ---------- */
+      function calculateAndRender() {
+        const productType = state.productType;
+        const inputAmount = parseMoney(el.principalInput.value);
+        state.savedAmounts[productType] = inputAmount;
+
+        const hasContractRate =
+          el.contractRateInput.value.trim() !== '' &&
+          safeNum(el.contractRateInput.value, 0) > 0;
+        const contractRate = hasContractRate ? safeNum(el.contractRateInput.value, 0) : 0;
+
+        const hasTotalMonths =
+          el.totalMonthsInput.value.trim() !== '' &&
+          safeNum(el.totalMonthsInput.value, 0) > 0;
+        const totalMonths = hasTotalMonths ? Math.round(safeNum(el.totalMonthsInput.value, 0)) : 0;
+
+        const startDateObj = parseISODate(el.depositStartDateInput.value);
+        const loanDateObj = parseISODate(el.loanDateInput.value);
+        const maturityDateObj = startDateObj && hasTotalMonths ? addMonthsISO(startDateObj, totalMonths) : null;
+        const totalContractDays = startDateObj && maturityDateObj ? diffDaysISO(startDateObj, maturityDateObj) : 0;
+
+        // Maturity date banner
+        if (maturityDateObj) {
+          el.maturityDateDisplay.textContent = `${formatISODate(maturityDateObj)} (총 ${totalContractDays.toLocaleString('ko-KR')}일)`;
+        } else {
+          el.maturityDateDisplay.textContent = '-';
+        }
+
+        // Date validation & Elapsed / Remaining computation
+        let isDateOrderInvalid = false;
+        let isElapsedOver = false;
+        let elapsedSpan = null;
+        let elapsedMonthsCapped = 0;
+        let elapsedDaysCapped = 0;
+        let remainingSpan = null;
+        let remainingDays = 0;
+
+        if (startDateObj && loanDateObj) {
+          if (loanDateObj.ms < startDateObj.ms) {
+            isDateOrderInvalid = true;
+          } else {
+            const rawSpan = calcCalendarSpan(startDateObj, loanDateObj);
+            if (maturityDateObj && loanDateObj.ms > maturityDateObj.ms) {
+              isElapsedOver = true;
+              elapsedSpan = calcCalendarSpan(startDateObj, maturityDateObj);
+              elapsedMonthsCapped = totalMonths;
+              elapsedDaysCapped = totalContractDays;
+              remainingSpan = { fullMonths: 0, remDays: 0, totalDays: 0, exactMonths: 0 };
+              remainingDays = 0;
+            } else {
+              elapsedSpan = rawSpan;
+              elapsedMonthsCapped = hasTotalMonths
+                ? Math.min(totalMonths, rawSpan.exactMonths)
+                : rawSpan.exactMonths;
+              elapsedDaysCapped = rawSpan.totalDays;
+              if (maturityDateObj) {
+                remainingSpan = calcCalendarSpan(loanDateObj, maturityDateObj);
+                remainingDays = remainingSpan ? remainingSpan.totalDays : 0;
+              }
+            }
+          }
+        }
+
+        el.dateOrderWarnBox.classList.toggle('show', isDateOrderInvalid);
+        el.elapsedOverWarnBox.classList.toggle('show', isElapsedOver);
+
+        if (elapsedSpan) {
+          el.elapsedPeriodText.textContent = formatSpanLabel(elapsedSpan);
+          el.elapsedDaysSubText.textContent = `${elapsedDaysCapped.toLocaleString('ko-KR')}일 (${elapsedMonthsCapped.toFixed(2)}개월)`;
+        } else {
+          el.elapsedPeriodText.textContent = '-';
+          el.elapsedDaysSubText.textContent = isDateOrderInvalid ? '날짜 순서 확인 필요' : '날짜 입력 시 산출';
+        }
+
+        if (remainingSpan && maturityDateObj) {
+          el.remainingPeriodText.textContent = formatSpanLabel(remainingSpan);
+          el.remainingDaysSubText.textContent = `${remainingDays.toLocaleString('ko-KR')}일`;
+        } else {
+          el.remainingPeriodText.textContent = '-';
+          el.remainingDaysSubText.textContent = '-';
+        }
+
+        // Current Paid Principal
+        const paidInfo = getCurrentPaidPrincipal(productType, inputAmount, totalMonths, elapsedSpan);
+        const currentPaidPrincipal = paidInfo.paidPrincipal;
+        const paidInstallments = paidInfo.paidMonths;
+
+        el.principalKoreanHint.textContent = formatKoreanUnit(inputAmount);
+        if (productType === 'savings') {
+          el.currentPaidPrincipalText.textContent = formatWon(currentPaidPrincipal);
+          if (elapsedSpan) {
+            el.currentPaidSubText.textContent = hasTotalMonths
+              ? `${paidInstallments}/${totalMonths}회 납입 기준`
+              : `${paidInstallments}회 납입 기준`;
+          } else {
+            el.currentPaidSubText.textContent = '날짜 입력 시 산출';
+          }
+        } else {
+          el.currentPaidPrincipalText.textContent = formatWon(currentPaidPrincipal);
+          el.currentPaidSubText.textContent = inputAmount > 0 ? '정기예금 원금' : '-';
+        }
+
+        // MG Early Termination Rate Auto Calculation
+        const mgEarly = (elapsedSpan && hasTotalMonths && hasContractRate && !isDateOrderInvalid)
+          ? calcMGEarlyRate(contractRate, elapsedMonthsCapped, totalMonths)
+          : null;
+
+        el.tierRows.forEach((row) => {
+          const isMatch = mgEarly && row.getAttribute('data-tier-row') === mgEarly.tier.id;
+          row.classList.toggle('tier-active', Boolean(isMatch));
+        });
+
+        if (mgEarly) {
+          el.mgFinalEarlyRateBadge.textContent = `연 ${mgEarly.finalRate.toFixed(2)}%`;
+          el.mgFinalEarlyRateBadge.classList.remove('is-waiting');
+          el.mgTierLabelText.textContent = mgEarly.tier.label;
+          el.mgTierRatioText.textContent = `${mgEarly.tier.ratioPct.toFixed(2)}%`;
+          el.mgMinAppliedText.textContent = mgEarly.isMinApplied
+            ? `적용 (최소 ${mgEarly.minRate.toFixed(2)}%)`
+            : `미적용 (최소 ${mgEarly.minRate.toFixed(2)}%)`;
+          el.mgMinAppliedText.classList.toggle('is-min-applied', mgEarly.isMinApplied);
+          el.mgFinalRateText.textContent = `${mgEarly.finalRate.toFixed(2)}%`;
+          el.mgFormulaDetailText.textContent =
+            `계산식: ${contractRate.toFixed(2)}% × ${mgEarly.tier.ratioPct.toFixed(2)}% × (${elapsedMonthsCapped.toFixed(2)} ÷ ${totalMonths}) = ${mgEarly.calcRate.toFixed(2)}% → 최종 ${mgEarly.finalRate.toFixed(2)}%`;
+        } else {
+          el.mgFinalEarlyRateBadge.textContent = '대기 중';
+          el.mgFinalEarlyRateBadge.classList.add('is-waiting');
+          el.mgTierLabelText.textContent = '-';
+          el.mgTierRatioText.textContent = '-';
+          el.mgMinAppliedText.textContent = '-';
+          el.mgMinAppliedText.classList.remove('is-min-applied');
+          el.mgFinalRateText.textContent = '-';
+          el.mgFormulaDetailText.textContent = isDateOrderInvalid
+            ? '대출 예정일자가 예금 신규일자 이후여야 중도해지이율이 자동 계산됩니다.'
+            : '예금 신규일자 · 예금 기간 · 약정이율 · 대출 예정일자를 입력하면 신목동새마을금고 규정에 따라 자동 산출됩니다.';
+        }
+
+        // Loan Limit Quick Info Hint (90% / 95% / 100%, no warning box)
+        const limit90 = Math.floor(currentPaidPrincipal * 0.90);
+        const limit95 = Math.floor(currentPaidPrincipal * 0.95);
+        const limit100 = Math.floor(currentPaidPrincipal * 1.00);
+        el.loanLimitInfoHint.textContent =
+          `현재 납입 원금 기준 · 90%: ${formatWon(limit90)} / 95%(인터넷): ${formatWon(limit95)} / 100%(창구): ${formatWon(limit100)}`;
+
+        // Loan Inputs & Fixed +2.0%p Rate
+        const loanAmount = parseMoney(el.loanAmountInput.value);
+        el.loanAmountKoreanHint.textContent = formatKoreanUnit(loanAmount);
+
+        const finalLoanRate = hasContractRate ? contractRate + FIXED_SPREAD_RATE : 0;
+        if (hasContractRate) {
+          el.finalLoanRateText.textContent = `${finalLoanRate.toFixed(2)}%`;
+          el.loanRateBreakdown.textContent = `약정 ${contractRate.toFixed(2)}% + 가산 ${FIXED_SPREAD_RATE.toFixed(2)}%p 고정`;
+        } else {
+          el.finalLoanRateText.textContent = '-';
+          el.loanRateBreakdown.textContent = '약정기본이율 입력 시 자동 산출 (약정 + 2.00%p)';
+        }
+
+        // Loan Days & Repayment Date Validation
+        const repayDateObj = parseISODate(el.loanRepayDateInput.value);
+        const isRepayBeforeLoan = Boolean(loanDateObj && repayDateObj && repayDateObj.ms < loanDateObj.ms);
+        el.loanRepayWarnBox.classList.toggle('show', isRepayBeforeLoan);
+
+        const hasLoanDaysInput = el.loanDaysInput.value.trim() !== '' && !isRepayBeforeLoan;
+        const loanDays = hasLoanDaysInput ? Math.max(0, Math.round(safeNum(el.loanDaysInput.value, 0))) : 0;
+
+        if (loanDateObj && repayDateObj && !isRepayBeforeLoan && hasLoanDaysInput) {
+          const loanMonthsApprox = (loanDays / DAYS_PER_MONTH).toFixed(1);
+          el.loanScheduleSummary.style.display = 'flex';
+          el.loanScheduleSummaryText.textContent =
+            `${formatISODate(loanDateObj)} ~ ${formatISODate(repayDateObj)} (${loanDays.toLocaleString('ko-KR')}일 · 약 ${loanMonthsApprox}개월)`;
+        } else if (hasLoanDaysInput && loanDays > 0) {
+          el.loanScheduleSummary.style.display = 'flex';
+          el.loanScheduleSummaryText.textContent =
+            `${loanDays.toLocaleString('ko-KR')}일 (약 ${(loanDays / DAYS_PER_MONTH).toFixed(1)}개월)`;
+        } else {
+          el.loanScheduleSummary.style.display = 'none';
+        }
+
+        // Tax Options
+        const selectedTaxRate = safeNum(el.taxTypeSelect.value, 0);
+        const selectedTaxLabel = el.taxTypeSelect.options[el.taxTypeSelect.selectedIndex].text;
+        const earlyNormalTax = el.earlyNormalTaxCheck.checked;
+        const earlyTaxRate = earlyNormalTax ? 0.154 : selectedTaxRate;
+
+        // Readiness Flags
+        const isDepositReady =
+          inputAmount > 0 &&
+          hasContractRate &&
+          hasTotalMonths &&
+          Boolean(mgEarly) &&
+          !isDateOrderInvalid;
+        const isLoanReady = isDepositReady && loanAmount > 0 && hasLoanDaysInput && !isRepayBeforeLoan;
+
+        // 1) Maturity Interest
+        let matPreExact = 0;
+        if (isDepositReady) {
+          if (productType === 'deposit') {
+            matPreExact = inputAmount * (contractRate / 100) * (totalMonths / 12);
+          } else {
+            matPreExact = inputAmount * (contractRate / 100) * (totalMonths * (totalMonths + 1) / 24);
+          }
+        }
+        const matPre = Math.round(matPreExact);
+        const matTax = Math.round(matPre * selectedTaxRate);
+        const matAfter = matPre - matTax;
+
+        // 2) Early Termination Interest (A)
+        let canPreExact = 0;
+        const earlyRate = mgEarly ? mgEarly.finalRate : 0;
+        if (isDepositReady) {
+          if (productType === 'deposit') {
+            canPreExact = inputAmount * (earlyRate / 100) * (elapsedDaysCapped / DAYS_PER_YEAR);
+          } else {
+            const depMonthSum = calcSavingsDepositMonthSum(elapsedMonthsCapped, totalMonths);
+            canPreExact = inputAmount * (earlyRate / 100) * (depMonthSum / 12);
+          }
+        }
+        const canPre = Math.round(canPreExact);
+        const canTax = Math.round(canPre * earlyTaxRate);
+        const canAfter = canPre - canTax; // A
+
+        // 3) Collateral Loan Interest (Bullet Fixed) & Net Benefit (B)
+        const loanIntExact = isLoanReady
+          ? calcBulletLoanInterest(loanAmount, finalLoanRate, loanDays)
+          : 0;
+        const loanInt = Math.round(loanIntExact);
+        const loanNet = isDepositReady ? (matAfter - loanInt) : 0; // B
+
+        // Principal + Net Profit (원금 포함 최종 수령 총액)
+        const matPrincipal = isDepositReady
+          ? (productType === 'savings' ? inputAmount * totalMonths : inputAmount)
+          : 0;
+        const canPrincipal = isDepositReady ? currentPaidPrincipal : 0;
+        const matTotal = matPrincipal + matAfter;
+        const canTotal = canPrincipal + canAfter;
+        const loanTotal = matPrincipal + loanNet;
+
+        // 4) Verdict & Break-even
+        const diff = loanNet - canAfter;
+        const absDiff = Math.abs(diff);
+
+        el.verdictCard.classList.remove('mode-loan', 'mode-cancel', 'mode-tie');
+        el.thLoan.classList.remove('col-win-loan');
+        el.thCancel.classList.remove('col-win-cancel');
+        el.tblLoanNet.classList.remove('win-loan-cell');
+        el.tblCanNet.classList.remove('win-cancel-cell');
+
+        let verdictPlainText = '';
+        let breakevenSummary = '-';
+
+        if (!isDepositReady) {
+          el.verdictCard.classList.add('mode-tie');
+          el.verdictEyebrow.textContent = '입력 대기';
+          el.verdictHeadline.textContent = isDateOrderInvalid
+            ? '예금 신규일자와 대출 예정일자의 순서를 확인해 주세요'
+            : '예적금과 범위내대출 조건을 입력하면 비교 결과가 표시됩니다';
+          el.mobileStickyText.textContent = '조건을 입력하면 비교 결과가 표시됩니다';
+          el.breakevenValue.textContent = '-';
+          el.breakevenNote.textContent =
+            '예적금 원금, 약정이율, 신규일자·기간, 대출 예정일자와 대출금액을 입력하면 손익분기 기간이 계산됩니다.';
+          verdictPlainText = '예적금과 범위내대출 조건을 입력해 주세요.';
+        } else {
+          // Break-even is calculable as soon as deposit + loanAmount > 0
+          if (loanAmount > 0) {
+            const interestGapExact = (matPreExact * (1 - selectedTaxRate)) - (canPreExact * (1 - earlyTaxRate));
+            const be = calcBreakEvenDays(interestGapExact, loanAmount, finalLoanRate);
+
+            if (be.status === 'never') {
+              el.breakevenValue.textContent = '0일 (0.0개월)';
+              el.breakevenNote.textContent =
+                '중도해지 세후이자가 만기 세후이자 이상이므로 대출 기간과 무관하게 중도해지가 유리합니다.';
+              breakevenSummary = '0일 (대출 시 항상 불리)';
+            } else if (be.status === 'infinite') {
+              el.breakevenValue.textContent = '기간 제한 없음';
+              el.breakevenNote.textContent = '대출 이자가 발생하지 않아 범위내대출이 유리합니다.';
+              breakevenSummary = '기간 제한 없음';
+            } else {
+              const beDaysRounded = Math.round(be.days);
+              const beMonthsStr = be.months.toFixed(1);
+              const beDateObj = loanDateObj ? addDaysISO(loanDateObj, beDaysRounded) : null;
+              const beDateSuffix = beDateObj ? ` · ${formatISODate(beDateObj)}까지` : '';
+
+              el.breakevenValue.textContent = `약 ${beDaysRounded.toLocaleString('ko-KR')}일 (약 ${beMonthsStr}개월)`;
+              breakevenSummary = `약 ${beDaysRounded.toLocaleString('ko-KR')}일 (약 ${beMonthsStr}개월${beDateSuffix})`;
+
+              if (remainingDays > 0 && beDaysRounded >= remainingDays) {
+                el.breakevenNote.textContent =
+                  `만기까지 남은 기간(${remainingDays.toLocaleString('ko-KR')}일) 전체를 대출해도 범위내대출이 유리합니다.`;
+              } else {
+                const dateHint = beDateObj ? ` (${formatISODate(beDateObj)} 이전 상환)` : '';
+                el.breakevenNote.textContent =
+                  `대출금액 ${formatWon(loanAmount)} 기준, 약 ${beDaysRounded.toLocaleString('ko-KR')}일 이내${dateHint}로 상환해야 범위내대출이 이득입니다.`;
+              }
+            }
+          } else {
+            el.breakevenValue.textContent = '-';
+            el.breakevenNote.textContent = '범위내대출 신청 금액을 입력하면 손익분기 최대 대출 기간이 계산됩니다.';
+          }
+
+          if (!isLoanReady) {
+            el.verdictCard.classList.add('mode-tie');
+            el.verdictEyebrow.textContent = '대출 조건 입력 대기';
+            if (isRepayBeforeLoan) {
+              el.verdictHeadline.textContent = '대출상환예정일이 대출 예정일자보다 이전입니다';
+              el.mobileStickyText.textContent = '대출상환예정일을 확인해 주세요';
+            } else if (loanAmount <= 0) {
+              el.verdictHeadline.textContent = '범위내대출 신청 금액과 사용기간을 입력해 주세요';
+              el.mobileStickyText.textContent = '대출 금액·기간 입력 대기';
+            } else {
+              el.verdictHeadline.textContent = '대출 사용기간 또는 상환예정일을 입력하면 유불리가 판정됩니다';
+              el.mobileStickyText.textContent = '대출 사용기간 입력 대기';
+            }
+            verdictPlainText = '범위내대출 신청 금액과 사용기간(또는 상환예정일)을 입력해 주세요.';
+          } else if (diff > 0) {
+            el.verdictCard.classList.add('mode-loan');
+            el.verdictEyebrow.textContent = '범위내대출 유지 유리';
+            el.verdictHeadline.innerHTML =
+              `범위내대출을 이용하는 것이 <span class="verdict-diff-amount">${formatWon(diff)}</span> 더 이득입니다`;
+            el.thLoan.classList.add('col-win-loan');
+            el.tblLoanNet.classList.add('win-loan-cell');
+            el.mobileStickyText.textContent = `범위내대출 ${formatWon(diff)} 더 이득`;
+            verdictPlainText = `범위내대출을 이용하는 것이 ${formatWon(diff)} 더 이득입니다.`;
+          } else if (diff < 0) {
+            el.verdictCard.classList.add('mode-cancel');
+            el.verdictEyebrow.textContent = '예적금 중도해지 유리';
+            el.verdictHeadline.innerHTML =
+              `중도해지하는 것이 <span class="verdict-diff-amount">${formatWon(absDiff)}</span> 더 이득입니다`;
+            el.thCancel.classList.add('col-win-cancel');
+            el.tblCanNet.classList.add('win-cancel-cell');
+            el.mobileStickyText.textContent = `중도해지 ${formatWon(absDiff)} 더 이득`;
+            verdictPlainText = `중도해지하는 것이 ${formatWon(absDiff)} 더 이득입니다.`;
+          } else {
+            el.verdictCard.classList.add('mode-tie');
+            el.verdictEyebrow.textContent = '유불리 동일';
+            el.verdictHeadline.textContent = '범위내대출과 중도해지의 최종 순수익이 동일합니다';
+            el.mobileStickyText.textContent = '범위내대출 = 중도해지 (동일)';
+            verdictPlainText = '범위내대출과 중도해지의 최종 순수익이 동일합니다.';
+          }
+        }
+
+        // 5) Update Comparison Bars
+        if (!isDepositReady) {
+          el.barMaturity.style.width = '0%';
+          el.barLoan.style.width = '0%';
+          el.barCancel.style.width = '0%';
+          el.barMaturityVal.textContent = '0원';
+          el.barLoanVal.textContent = '0원';
+          el.barCancelVal.textContent = '0원';
+        } else {
+          const loanDisplayNet = isLoanReady ? loanNet : 0;
+          const maxVal = Math.max(1, matAfter, canAfter, loanDisplayNet);
+          el.barMaturity.style.width = `${Math.max(0, Math.min(100, (matAfter / maxVal) * 100))}%`;
+          el.barLoan.style.width = isLoanReady
+            ? `${Math.max(0, Math.min(100, (loanNet / maxVal) * 100))}%`
+            : '0%';
+          el.barCancel.style.width = `${Math.max(0, Math.min(100, (canAfter / maxVal) * 100))}%`;
+
+          el.barMaturityVal.textContent = formatSignedWon(matAfter);
+          el.barLoanVal.textContent = isLoanReady ? formatSignedWon(loanNet) : '-';
+          el.barCancelVal.textContent = formatSignedWon(canAfter);
+        }
+
+        // 6) Update Comparison Table
+        const matTaxPct = `${(selectedTaxRate * 100).toFixed(1)}%`;
+        const canTaxPct = `${(earlyTaxRate * 100).toFixed(1)}%`;
+
+        el.tblMatPre.textContent = formatWon(matPre);
+        el.tblCanPre.textContent = formatWon(canPre);
+        el.tblLoanPre.textContent = formatWon(matPre);
+
+        el.tblMatTax.innerHTML = `${matTax > 0 ? '-' : ''}${formatWon(matTax)}<span class="sub-rate">${matTaxPct}</span>`;
+        el.tblCanTax.innerHTML = `${canTax > 0 ? '-' : ''}${formatWon(canTax)}<span class="sub-rate">${canTaxPct}</span>`;
+        el.tblLoanTax.innerHTML = `${matTax > 0 ? '-' : ''}${formatWon(matTax)}<span class="sub-rate">${matTaxPct}</span>`;
+
+        el.tblMatAfter.textContent = formatWon(matAfter);
+        el.tblCanAfter.textContent = formatWon(canAfter);
+        el.tblLoanAfter.textContent = formatWon(matAfter);
+
+        el.tblLoanInterest.textContent = isLoanReady
+          ? (loanInt > 0 ? `-${formatWon(loanInt)}` : '0원')
+          : '-';
+
+        el.tblMatNet.textContent = formatSignedWon(matAfter);
+        el.tblCanNet.textContent = formatSignedWon(canAfter);
+        el.tblLoanNet.textContent = isLoanReady ? formatSignedWon(loanNet) : '-';
+
+        el.tblMatTotal.textContent = formatSignedWon(matTotal);
+        el.tblCanTotal.textContent = formatSignedWon(canTotal);
+        el.tblLoanTotal.textContent = isLoanReady ? formatSignedWon(loanTotal) : '-';
+
+        // 7) Build Copyable Plain-Text Summary
+        const productName = productType === 'deposit' ? '정기예금' : '정기적금';
+        const amountLabel = productType === 'deposit' ? '예치 원금' : '월 납입액';
+        const startStr = startDateObj ? formatISODate(startDateObj) : '-';
+        const matStr = maturityDateObj ? formatISODate(maturityDateObj) : '-';
+        const loanDateStr = loanDateObj ? formatISODate(loanDateObj) : '-';
+        const repayStr = repayDateObj ? formatISODate(repayDateObj) : '-';
+        const elapsedSummaryStr = elapsedSpan
+          ? `${formatSpanLabel(elapsedSpan)} (${elapsedDaysCapped}일)`
+          : '-';
+        const mgEarlySummaryStr = mgEarly
+          ? `${mgEarly.finalRate.toFixed(2)}% [${mgEarly.tier.label} · 비율 ${mgEarly.tier.ratioPct.toFixed(2)}% · 최소이율 ${mgEarly.isMinApplied ? '적용' : '미적용'}]`
+          : '-';
+
+        state.lastSummaryText = [
+          '[신목동새마을금고 · 예적금 중도해지 vs 범위내대출 비교 결과]',
+          '',
+          '1. 예적금 및 기준일 조건',
+          `- 상품 유형: ${productName}`,
+          `- ${amountLabel}: ${formatWon(inputAmount)}${productType === 'savings' ? ` (현재 납입 누계: ${formatWon(currentPaidPrincipal)})` : ''}`,
+          `- 약정 연이자율: ${hasContractRate ? `${contractRate.toFixed(2)}%` : '-'} / 예금 기간: ${hasTotalMonths ? `${totalMonths}개월` : '-'}`,
+          `- 예금 신규일자 ~ 만기일자: ${startStr} ~ ${matStr}`,
+          `- 대출 예정일자(해지 기준일): ${loanDateStr} (경과 ${elapsedSummaryStr})`,
+          `- 중도해지 적용이율(자동): ${mgEarlySummaryStr}`,
+          `- 과세 구분: ${selectedTaxLabel} / 중도해지 세율: ${canTaxPct}`,
+          '',
+          '2. 범위내대출 조건 (신목동MG 규정 고정)',
+          `- 범위내대출 신청 금액: ${formatWon(loanAmount)}`,
+          `- 적용 대출금리: ${hasContractRate ? `${finalLoanRate.toFixed(2)}% (약정 ${contractRate.toFixed(2)}% + 가산 2.00%p 고정)` : '-'}`,
+          `- 상환 방식: 만기일시상환 (고정)`,
+          `- 대출 사용기간 / 상환예정일: ${hasLoanDaysInput ? `${loanDays}일` : '-'} (${loanDateStr} ~ ${repayStr})`,
+          '',
+          '3. 수익 및 총 수령액 비교',
+          `- 만기 유지 시: 세전 ${formatWon(matPre)} / 이자소득세 -${formatWon(matTax)} / 최종 순수익 ${formatSignedWon(matAfter)} / 원금 포함 총액 ${formatSignedWon(matTotal)}`,
+          `- 중도해지 시(A): 세전 ${formatWon(canPre)} / 이자소득세 -${formatWon(canTax)} / 최종 순수익 ${formatSignedWon(canAfter)} / 원금 포함 총액 ${formatSignedWon(canTotal)}`,
+          `- 범위내대출(B): 만기 세후 ${formatWon(matAfter)} / 대출이자 ${isLoanReady ? `-${formatWon(loanInt)}` : '-'} / 최종 순수익 ${isLoanReady ? formatSignedWon(loanNet) : '-'} / 원금 포함 총액 ${isLoanReady ? formatSignedWon(loanTotal) : '-'}`,
+          '',
+          '4. 최종 판정',
+          `- 결론: ${verdictPlainText}`,
+          `- 손익분기 최대 대출 기간: ${breakevenSummary}`,
+          '',
+          FOOTER_DISCLAIMER
+        ].join('\n');
+
+        // 8) Snapshot for History Save
+        const amountSummary = productType === 'savings'
+          ? `월 ${formatKoreanUnit(inputAmount)}`
+          : formatKoreanUnit(inputAmount);
+        state.lastSnapshot = {
+          isReady: isLoanReady,
+          isDepositReady,
+          autoTitle: `${productName} ${amountSummary} · 대출 ${formatKoreanUnit(loanAmount)}`,
+          conditionSummary:
+            `${productName} ${contractRate.toFixed(2)}% (${totalMonths}개월 · ${elapsedSummaryStr} 경과) · 대출 ${finalLoanRate.toFixed(2)}% (${loanDays}일, 만기일시)`,
+          inputs: {
+            productType,
+            principal: inputAmount,
+            contractRate: hasContractRate ? Number(contractRate.toFixed(2)) : '',
+            totalMonths: hasTotalMonths ? totalMonths : '',
+            depositStartDate: el.depositStartDateInput.value,
+            loanDate: el.loanDateInput.value,
+            taxRateValue: el.taxTypeSelect.value,
+            earlyNormalTax: el.earlyNormalTaxCheck.checked,
+            loanAmount,
+            loanDays: hasLoanDaysInput ? loanDays : '',
+            loanRepayDate: el.loanRepayDateInput.value,
+            loanPeriodSource: state.loanPeriodSource
+          },
+          result: {
+            diff,
+            winner: !isLoanReady ? 'tie' : (diff > 0 ? 'loan' : (diff < 0 ? 'cancel' : 'tie')),
+            verdictShort: !isLoanReady
+              ? '대출조건 미입력'
+              : (diff > 0
+                ? `범위내대출 +${formatWon(diff)} 유리`
+                : (diff < 0 ? `중도해지 +${formatWon(absDiff)} 유리` : '유불리 동일'))
+          }
+        };
+      }
+
+      /* ---------- Event Handlers ---------- */
+      function setProductType(type) {
+        if (state.productType === type) return;
+        state.productType = type;
+        const isDeposit = type === 'deposit';
+        el.typeDepositBtn.classList.toggle('active', isDeposit);
+        el.typeSavingsBtn.classList.toggle('active', !isDeposit);
+        el.typeDepositBtn.setAttribute('aria-pressed', String(isDeposit));
+        el.typeSavingsBtn.setAttribute('aria-pressed', String(!isDeposit));
+        el.principalLabel.textContent = isDeposit ? '예치 원금 (원)' : '월 납입액 (원)';
+        el.principalInput.placeholder = isDeposit ? '예: 30,000,000' : '예: 1,000,000';
+        const saved = state.savedAmounts[type];
+        el.principalInput.value = saved > 0 ? saved.toLocaleString('ko-KR') : '';
+        calculateAndRender();
+      }
+
+      function resetAll(silent = false) {
+        state.productType = 'deposit';
+        state.savedAmounts = { deposit: 0, savings: 0 };
+        state.loanPeriodSource = null;
+
+        el.typeDepositBtn.classList.add('active');
+        el.typeSavingsBtn.classList.remove('active');
+        el.typeDepositBtn.setAttribute('aria-pressed', 'true');
+        el.typeSavingsBtn.setAttribute('aria-pressed', 'false');
+        el.principalLabel.textContent = '예치 원금 (원)';
+        el.principalInput.placeholder = '예: 30,000,000';
+        el.principalInput.value = '';
+
+        el.contractRateInput.value = '';
+        syncContractRatePresets();
+
+        el.depositStartDateInput.value = '';
+        syncDateEmptyClass(el.depositStartDateInput);
+
+        el.totalMonthsInput.value = '';
+        syncMonthsPresets();
+
+        el.loanDateInput.value = '';
+        syncDateEmptyClass(el.loanDateInput);
+
+        el.taxTypeSelect.value = '0.154';
+        el.earlyNormalTaxCheck.checked = true;
+
+        el.loanAmountInput.value = '';
+        el.loanDaysInput.value = '';
+        syncLoanPeriodPresets();
+
+        el.loanRepayDateInput.value = '';
+        syncDateEmptyClass(el.loanRepayDateInput);
+
+        el.saveMemoInput.value = '';
+
+        calculateAndRender();
+        if (!silent) {
+          showToast('모든 입력값을 초기화했습니다.');
+        }
+      }
+
+      function setLoanRatio(ratio, label) {
+        const inputAmount = parseMoney(el.principalInput.value);
+        const startDateObj = parseISODate(el.depositStartDateInput.value);
+        const loanDateObj = parseISODate(el.loanDateInput.value);
+        const hasTotalMonths = el.totalMonthsInput.value.trim() !== '' && safeNum(el.totalMonthsInput.value, 0) > 0;
+        const totalMonths = hasTotalMonths ? Math.round(safeNum(el.totalMonthsInput.value, 0)) : 0;
+        const maturityDateObj = startDateObj && hasTotalMonths ? addMonthsISO(startDateObj, totalMonths) : null;
+
+        let elapsedSpan = null;
+        if (startDateObj && loanDateObj && loanDateObj.ms >= startDateObj.ms) {
+          if (maturityDateObj && loanDateObj.ms > maturityDateObj.ms) {
+            elapsedSpan = calcCalendarSpan(startDateObj, maturityDateObj);
+          } else {
+            elapsedSpan = calcCalendarSpan(startDateObj, loanDateObj);
+          }
+        }
+
+        const { paidPrincipal } = getCurrentPaidPrincipal(
+          state.productType,
+          inputAmount,
+          totalMonths,
+          elapsedSpan
+        );
+
+        if (paidPrincipal <= 0) {
+          showToast(
+            state.productType === 'savings'
+              ? '월 납입액과 신규일자·대출 예정일자를 먼저 입력해 주세요.'
+              : '예치 원금을 먼저 입력해 주세요.'
+          );
+          return;
+        }
+
+        const target = Math.floor(paidPrincipal * ratio);
+        el.loanAmountInput.value = target > 0 ? target.toLocaleString('ko-KR') : '';
+        calculateAndRender();
+        showToast(`납입원금의 ${label}(${formatWon(target)})으로 입력했습니다.`);
+      }
+
+      /* ---------- Recent Calculation History (localStorage) ---------- */
+      function loadHistory() {
+        try {
+          const raw = localStorage.getItem(HISTORY_STORAGE_KEY);
+          if (!raw) return [];
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveHistory(items) {
+        try {
+          localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(items.slice(0, HISTORY_MAX)));
+          return true;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function formatSavedTime(timestamp) {
+        const d = new Date(timestamp);
+        if (Number.isNaN(d.getTime())) return '';
+        const pad = (n) => String(n).padStart(2, '0');
+        return `${d.getFullYear()}.${pad(d.getMonth() + 1)}.${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+      }
+
+      function restoreHistoryItem(item) {
+        if (!item || !item.inputs) return;
+        const inp = item.inputs;
+
+        state.productType = inp.productType === 'savings' ? 'savings' : 'deposit';
+        const isDeposit = state.productType === 'deposit';
+        el.typeDepositBtn.classList.toggle('active', isDeposit);
+        el.typeSavingsBtn.classList.toggle('active', !isDeposit);
+        el.typeDepositBtn.setAttribute('aria-pressed', String(isDeposit));
+        el.typeSavingsBtn.setAttribute('aria-pressed', String(!isDeposit));
+        el.principalLabel.textContent = isDeposit ? '예치 원금 (원)' : '월 납입액 (원)';
+        el.principalInput.placeholder = isDeposit ? '예: 30,000,000' : '예: 1,000,000';
+
+        const principalNum = Math.max(0, Math.round(Number(inp.principal) || 0));
+        state.savedAmounts[state.productType] = principalNum;
+        el.principalInput.value = principalNum > 0 ? principalNum.toLocaleString('ko-KR') : '';
+
+        el.contractRateInput.value = inp.contractRate !== '' && inp.contractRate !== undefined
+          ? safeNum(inp.contractRate, 0).toFixed(2)
+          : '';
+        syncContractRatePresets();
+
+        el.totalMonthsInput.value = inp.totalMonths !== '' && inp.totalMonths !== undefined
+          ? String(Math.max(1, Math.round(safeNum(inp.totalMonths, 12))))
+          : '';
+        syncMonthsPresets();
+
+        el.depositStartDateInput.value = inp.depositStartDate || '';
+        syncDateEmptyClass(el.depositStartDateInput);
+
+        el.loanDateInput.value = inp.loanDate || '';
+        syncDateEmptyClass(el.loanDateInput);
+
+        if (inp.taxRateValue !== undefined) {
+          el.taxTypeSelect.value = String(inp.taxRateValue);
+        }
+        el.earlyNormalTaxCheck.checked = Boolean(inp.earlyNormalTax);
+
+        const loanNum = Math.max(0, Math.round(Number(inp.loanAmount) || 0));
+        el.loanAmountInput.value = loanNum > 0 ? loanNum.toLocaleString('ko-KR') : '';
+
+        el.loanDaysInput.value = inp.loanDays !== '' && inp.loanDays !== undefined
+          ? String(Math.max(0, Math.round(safeNum(inp.loanDays, 0))))
+          : '';
+        el.loanRepayDateInput.value = inp.loanRepayDate || '';
+        syncDateEmptyClass(el.loanRepayDateInput);
+        state.loanPeriodSource = inp.loanPeriodSource || (el.loanRepayDateInput.value ? 'date' : 'days');
+        syncLoanPeriodPresets();
+
+        calculateAndRender();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        showToast('저장된 상담 조건을 불러왔습니다.');
+      }
+
+      function deleteHistoryItem(id) {
+        const next = loadHistory().filter((item) => item.id !== id);
+        saveHistory(next);
+        renderHistory();
+        showToast('선택한 계산 내역을 삭제했습니다.');
+      }
+
+      function clearAllHistory() {
+        saveHistory([]);
+        renderHistory();
+        showToast('저장된 계산 내역을 모두 삭제했습니다.');
+      }
+
+      function saveCurrentCalculation() {
+        if (!state.lastSnapshot) calculateAndRender();
+        const snap = state.lastSnapshot;
+        if (!snap || !snap.isDepositReady) {
+          showToast('예적금 조건(원금·약정이율·날짜·기간)을 먼저 입력해 주세요.');
+          return;
+        }
+
+        const memo = el.saveMemoInput.value.trim();
+        const entry = {
+          id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+          savedAt: Date.now(),
+          memo,
+          autoTitle: snap.autoTitle,
+          conditionSummary: snap.conditionSummary,
+          inputs: snap.inputs,
+          result: snap.result
+        };
+
+        const list = loadHistory();
+        list.unshift(entry);
+        const ok = saveHistory(list.slice(0, HISTORY_MAX));
+        if (ok) {
+          el.saveMemoInput.value = '';
+          renderHistory();
+          showToast(memo ? `'${memo}' 계산 내역을 저장했습니다.` : '현재 계산 내역을 저장했습니다.');
+        } else {
+          showToast('저장에 실패했습니다. 브라우저 저장소 설정을 확인해 주세요.');
+        }
+      }
+
+      function renderHistory() {
+        const items = loadHistory();
+        el.historyCountBadge.textContent = `${items.length} / ${HISTORY_MAX}`;
+        el.clearAllHistoryBtn.disabled = items.length === 0;
+
+        if (items.length === 0) {
+          el.historyEmpty.style.display = 'block';
+          el.historyList.style.display = 'none';
+          el.historyList.innerHTML = '';
+          return;
+        }
+
+        el.historyEmpty.style.display = 'none';
+        el.historyList.style.display = 'grid';
+        el.historyList.innerHTML = '';
+
+        const fragment = document.createDocumentFragment();
+        items.forEach((item) => {
+          const card = document.createElement('div');
+          card.className = 'history-card';
+          card.setAttribute('role', 'button');
+          card.setAttribute('tabindex', '0');
+          card.setAttribute('aria-label', `${item.memo || item.autoTitle} 조건 불러오기`);
+
+          const body = document.createElement('div');
+          body.className = 'history-card-body';
+
+          const meta = document.createElement('div');
+          meta.className = 'history-card-meta';
+          meta.textContent = formatSavedTime(item.savedAt);
+
+          const title = document.createElement('div');
+          title.className = 'history-card-title';
+          title.textContent = item.memo || item.autoTitle;
+
+          const sub = document.createElement('div');
+          sub.className = 'history-card-sub';
+          sub.textContent = item.memo
+            ? `${item.autoTitle} · ${item.conditionSummary}`
+            : item.conditionSummary;
+
+          const pill = document.createElement('span');
+          const winnerClass = item.result && item.result.winner === 'loan'
+            ? 'is-loan'
+            : (item.result && item.result.winner === 'cancel' ? 'is-cancel' : 'is-tie');
+          pill.className = `history-verdict-pill ${winnerClass}`;
+          pill.textContent = (item.result && item.result.verdictShort) || '';
+
+          body.appendChild(meta);
+          body.appendChild(title);
+          body.appendChild(sub);
+          body.appendChild(pill);
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'history-delete-btn';
+          delBtn.setAttribute('aria-label', '계산 내역 삭제');
+          delBtn.title = '삭제';
+          delBtn.textContent = '×';
+          delBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            deleteHistoryItem(item.id);
+          });
+
+          card.addEventListener('click', () => restoreHistoryItem(item));
+          card.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              restoreHistoryItem(item);
+            }
+          });
+
+          card.appendChild(body);
+          card.appendChild(delBtn);
+          fragment.appendChild(card);
+        });
+
+        el.historyList.appendChild(fragment);
+      }
+
+      /* ---------- Bindings ---------- */
+      el.typeDepositBtn.addEventListener('click', () => setProductType('deposit'));
+      el.typeSavingsBtn.addEventListener('click', () => setProductType('savings'));
+
+      el.principalInput.addEventListener('input', () => {
+        formatMoneyInput(el.principalInput);
+        calculateAndRender();
+      });
+
+      el.loanAmountInput.addEventListener('input', () => {
+        formatMoneyInput(el.loanAmountInput);
+        calculateAndRender();
+      });
+
+      document.querySelectorAll('[data-add-principal]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const delta = Number(btn.getAttribute('data-add-principal'));
+          const next = parseMoney(el.principalInput.value) + delta;
+          el.principalInput.value = next.toLocaleString('ko-KR');
+          calculateAndRender();
+        });
+      });
+
+      el.clearPrincipalBtn.addEventListener('click', () => {
+        el.principalInput.value = '';
+        calculateAndRender();
+      });
+
+      document.querySelectorAll('[data-add-loan]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const delta = Number(btn.getAttribute('data-add-loan'));
+          const next = parseMoney(el.loanAmountInput.value) + delta;
+          el.loanAmountInput.value = next.toLocaleString('ko-KR');
+          calculateAndRender();
+        });
+      });
+
+      el.clearLoanAmountBtn.addEventListener('click', () => {
+        el.loanAmountInput.value = '';
+        calculateAndRender();
+      });
+
+      el.loanLimit90Btn.addEventListener('click', () => setLoanRatio(0.90, '90%'));
+      el.loanLimit95Btn.addEventListener('click', () => setLoanRatio(0.95, '95%'));
+      el.loanLimit100Btn.addEventListener('click', () => setLoanRatio(1.00, '100%'));
+
+      // Contract rate input, presets, and ±0.1% steppers
+      el.contractRateInput.addEventListener('input', () => {
+        syncContractRatePresets();
+        calculateAndRender();
+      });
+
+      el.contractPresetBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const rate = Number(btn.getAttribute('data-contract-preset'));
+          el.contractRateInput.value = rate.toFixed(2);
+          syncContractRatePresets();
+          calculateAndRender();
+        });
+      });
+
+      el.contractStepBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const step = Number(btn.getAttribute('data-contract-step'));
+          const cur = safeNum(el.contractRateInput.value, 0);
+          const next = Math.max(0, Math.min(100, Math.round((cur + step) * 100) / 100));
+          el.contractRateInput.value = next.toFixed(2);
+          syncContractRatePresets();
+          calculateAndRender();
+        });
+      });
+
+      // Deposit start date & period
+      el.depositStartDateInput.addEventListener('change', () => {
+        syncDateEmptyClass(el.depositStartDateInput);
+        calculateAndRender();
+      });
+      el.depositStartDateInput.addEventListener('input', () => {
+        syncDateEmptyClass(el.depositStartDateInput);
+        calculateAndRender();
+      });
+
+      el.totalMonthsInput.addEventListener('input', () => {
+        syncMonthsPresets();
+        calculateAndRender();
+      });
+
+      el.monthsPresetBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const months = Number(btn.getAttribute('data-months-preset'));
+          el.totalMonthsInput.value = String(months);
+          syncMonthsPresets();
+          calculateAndRender();
+        });
+      });
+
+      // Loan start date & [오늘] button
+      el.loanDateInput.addEventListener('change', handleLoanStartDateChange);
+      el.loanDateInput.addEventListener('input', handleLoanStartDateChange);
+
+      el.todayBtn.addEventListener('click', () => {
+        el.loanDateInput.value = getTodayISODate();
+        handleLoanStartDateChange();
+        showToast(`대출 예정일자를 오늘(${el.loanDateInput.value})로 입력했습니다.`);
+      });
+
+      // Bidirectional Loan Days <-> Loan Repayment Date
+      el.loanDaysInput.addEventListener('input', syncLoanFromDays);
+
+      el.loanDaysPresetBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const days = Number(btn.getAttribute('data-loan-days-preset'));
+          el.loanDaysInput.value = String(days);
+          syncLoanFromDays();
+        });
+      });
+
+      el.loanRepayDateInput.addEventListener('change', syncLoanFromRepayDate);
+      el.loanRepayDateInput.addEventListener('input', syncLoanFromRepayDate);
+
+      // [예금만기일까지] button
+      el.matchMaturityBtn.addEventListener('click', () => {
+        const maturityObj = getComputedMaturityDate();
+        if (!maturityObj) {
+          showToast('먼저 예금 신규일자와 예금 기간(개월)을 입력해 주세요.');
+          return;
+        }
+        const matStr = formatISODate(maturityObj);
+        el.loanRepayDateInput.value = matStr;
+        syncDateEmptyClass(el.loanRepayDateInput);
+        state.loanPeriodSource = 'date';
+
+        const loanDateObj = parseISODate(el.loanDateInput.value);
+        if (loanDateObj) {
+          const d = diffDaysISO(loanDateObj, maturityObj);
+          if (d >= 0) {
+            el.loanDaysInput.value = String(d);
+            syncLoanPeriodPresets();
+            calculateAndRender();
+            showToast(`예금 만기일(${matStr} · ${d.toLocaleString('ko-KR')}일)로 설정했습니다.`);
+          } else {
+            el.loanDaysInput.value = '';
+            syncLoanPeriodPresets();
+            calculateAndRender();
+            showToast('대출 예정일자가 예금 만기일보다 이후입니다.');
+          }
+        } else {
+          syncLoanPeriodPresets();
+          calculateAndRender();
+          showToast(`상환예정일을 예금 만기일(${matStr})로 설정했습니다.`);
+        }
+      });
+
+      // Tax controls
+      el.taxTypeSelect.addEventListener('change', calculateAndRender);
+      el.earlyNormalTaxCheck.addEventListener('change', calculateAndRender);
+
+      // History controls
+      el.saveCalcBtn.addEventListener('click', saveCurrentCalculation);
+      el.saveMemoInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          saveCurrentCalculation();
+        }
+      });
+      el.clearAllHistoryBtn.addEventListener('click', clearAllHistory);
+
+      // Theme & Reset
+      el.themeToggleBtn.addEventListener('click', () => {
+        const current = document.documentElement.getAttribute('data-theme');
+        applyTheme(current === 'dark' ? 'light' : 'dark');
+      });
+      el.resetBtn.addEventListener('click', () => resetAll(false));
+
+      // Mobile jump
+      el.mobileJumpBtn.addEventListener('click', () => {
+        el.resultsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      // Copy Summary
+      async function copyText(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          try {
+            await navigator.clipboard.writeText(text);
+            return true;
+          } catch (e) {}
+        }
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        let ok = false;
+        try {
+          ok = document.execCommand('copy');
+        } catch (e) {}
+        document.body.removeChild(textarea);
+        return ok;
+      }
+
+      let copyBtnTimer = null;
+      el.copySummaryBtn.addEventListener('click', async () => {
+        const ok = await copyText(state.lastSummaryText);
+        if (ok) {
+          el.copySummaryBtn.classList.add('copied');
+          el.copyBtnText.textContent = '결과 요약이 복사되었습니다!';
+          showToast('비교 결과 요약을 클립보드에 복사했습니다.');
+          clearTimeout(copyBtnTimer);
+          copyBtnTimer = setTimeout(() => {
+            el.copySummaryBtn.classList.remove('copied');
+            el.copyBtnText.textContent = '결과 요약 복사하기';
+          }, 2000);
+        } else {
+          showToast('복사에 실패했습니다. 브라우저 권한을 확인해 주세요.');
+        }
+      });
+
+      // Initial startup (all inputs empty)
+      initTheme();
+      syncDateEmptyClass(el.depositStartDateInput);
+      syncDateEmptyClass(el.loanDateInput);
+      syncDateEmptyClass(el.loanRepayDateInput);
+      syncContractRatePresets();
+      syncMonthsPresets();
+      syncLoanPeriodPresets();
+      calculateAndRender();
+      renderHistory();
+
+      // Register PWA Service Worker
+      if (
+        'serviceWorker' in navigator &&
+        (window.location.protocol === 'https:' ||
+          window.location.hostname === 'localhost' ||
+          window.location.hostname === '127.0.0.1')
+      ) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js').catch((err) => {
+            console.warn('Service Worker registration failed:', err);
+          });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
