@@ -463,22 +463,117 @@
       opacity: 1;
     }
 
-    input[type="date"].input-control {
-      padding: 0 12px;
-      font-size: 0.92rem;
+    /* Hybrid Date Input (Direct Typing + Native Calendar Picker) */
+    .date-hybrid-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      flex: 1;
+      min-width: 0;
+      height: 44px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-sm);
+      transition: border-color var(--transition), box-shadow var(--transition), background-color var(--transition);
     }
 
-    input[type="date"].input-control.date-empty {
+    .loan-period-group .date-hybrid-wrap {
+      background: var(--bg-surface);
+    }
+
+    .date-hybrid-wrap:focus-within {
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 3px var(--mg-sky-soft);
+      background: var(--bg-surface);
+    }
+
+    .date-hybrid-wrap.is-invalid {
+      border-color: var(--warn-text);
+      box-shadow: 0 0 0 3px var(--warn-bg);
+    }
+
+    .date-text-input {
+      flex: 1;
+      min-width: 0;
+      height: 100%;
+      padding: 0 8px 0 12px;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      outline: none;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.01em;
+    }
+
+    .date-text-input::placeholder {
       color: var(--placeholder-color);
       font-weight: 400;
+      opacity: 1;
     }
 
-    input[type="date"].input-control:focus {
-      color: var(--text-primary);
+    .date-picker-btn {
+      width: 40px;
+      height: 100%;
+      padding: 0;
+      border: none;
+      border-left: 1px solid var(--border-default);
+      border-radius: 0 calc(var(--radius-sm) - 1px) calc(var(--radius-sm) - 1px) 0;
+      background: transparent;
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background-color var(--transition), color var(--transition);
     }
 
-    [data-theme="dark"] input[type="date"].input-control {
+    .date-picker-btn:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .date-picker-btn:active {
+      background: var(--bg-hover);
+    }
+
+    .date-picker-btn svg {
+      width: 17px;
+      height: 17px;
+      display: block;
+    }
+
+    .date-native-hidden {
+      position: absolute;
+      right: 0;
+      top: 0;
+      width: 40px;
+      height: 100%;
+      opacity: 0;
+      pointer-events: none;
+      border: 0;
+      padding: 0;
+      margin: 0;
+    }
+
+    [data-theme="dark"] .date-native-hidden {
       color-scheme: dark;
+    }
+
+    .date-error-hint {
+      display: none;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--warn-text);
+      line-height: 1.35;
+      padding-left: 2px;
+    }
+
+    .date-error-hint.show {
+      display: block;
     }
 
     .input-control.has-suffix {
@@ -1764,6 +1859,26 @@
         display: inline;
         font-size: 0.76rem;
       }
+
+      .input-with-btn {
+        gap: 6px;
+      }
+
+      .date-text-input {
+        padding: 0 6px 0 10px;
+        font-size: 0.87rem;
+        letter-spacing: 0;
+      }
+
+      .date-picker-btn,
+      .date-native-hidden {
+        width: 36px;
+      }
+
+      .inline-action-btn {
+        padding: 0 10px;
+        font-size: 0.76rem;
+      }
     }
   </style>
 </head>
@@ -1892,7 +2007,41 @@
           <div class="form-row-2">
             <div class="field">
               <label for="depositStartDateInput" class="field-label">예금 신규일자</label>
-              <input type="date" id="depositStartDateInput" class="input-control date-empty" value="" />
+              <div id="depositStartDateWrap" class="date-hybrid-wrap">
+                <input
+                  type="text"
+                  id="depositStartDateInput"
+                  class="date-text-input"
+                  inputmode="numeric"
+                  maxlength="10"
+                  placeholder="YYYY-MM-DD"
+                  autocomplete="off"
+                  value=""
+                />
+                <button
+                  type="button"
+                  id="depositStartDateBtn"
+                  class="date-picker-btn"
+                  title="달력에서 날짜 선택"
+                  aria-label="예금 신규일자 달력 열기"
+                >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                    <line x1="16" y1="2" x2="16" y2="6" />
+                    <line x1="8" y1="2" x2="8" y2="6" />
+                    <line x1="3" y1="10" x2="21" y2="10" />
+                  </svg>
+                </button>
+                <input
+                  type="date"
+                  id="depositStartDatePicker"
+                  class="date-native-hidden"
+                  tabindex="-1"
+                  aria-hidden="true"
+                  value=""
+                />
+              </div>
+              <span id="depositStartDateErr" class="date-error-hint" role="alert">존재하지 않는 날짜입니다. (YYYY-MM-DD)</span>
             </div>
             <div class="field">
               <label for="totalMonthsInput" class="field-label">예금 기간 (개월)</label>
@@ -1921,9 +2070,43 @@
               <label for="loanDateInput" class="field-label">대출 예정일자 <span class="field-hint">(중도해지 기준일)</span></label>
             </div>
             <div class="input-with-btn">
-              <input type="date" id="loanDateInput" class="input-control date-empty" value="" />
+              <div id="loanDateWrap" class="date-hybrid-wrap">
+                <input
+                  type="text"
+                  id="loanDateInput"
+                  class="date-text-input"
+                  inputmode="numeric"
+                  maxlength="10"
+                  placeholder="YYYY-MM-DD"
+                  autocomplete="off"
+                  value=""
+                />
+                <button
+                  type="button"
+                  id="loanDateBtn"
+                  class="date-picker-btn"
+                  title="달력에서 날짜 선택"
+                  aria-label="대출 예정일자 달력 열기"
+                >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                    <line x1="16" y1="2" x2="16" y2="6" />
+                    <line x1="8" y1="2" x2="8" y2="6" />
+                    <line x1="3" y1="10" x2="21" y2="10" />
+                  </svg>
+                </button>
+                <input
+                  type="date"
+                  id="loanDatePicker"
+                  class="date-native-hidden"
+                  tabindex="-1"
+                  aria-hidden="true"
+                  value=""
+                />
+              </div>
               <button type="button" id="todayBtn" class="inline-action-btn" title="오늘 날짜 입력">오늘</button>
             </div>
+            <span id="loanDateErr" class="date-error-hint" role="alert">존재하지 않는 날짜입니다. (YYYY-MM-DD)</span>
 
             <!-- 자동 산출 경과기간 / 잔여기간 / 현재 납입원금 -->
             <div class="elapsed-grid tabular">
@@ -2130,9 +2313,43 @@
             <div class="field">
               <label for="loanRepayDateInput" class="field-label">대출상환예정일</label>
               <div class="input-with-btn">
-                <input type="date" id="loanRepayDateInput" class="input-control date-empty" value="" />
+                <div id="loanRepayDateWrap" class="date-hybrid-wrap">
+                  <input
+                    type="text"
+                    id="loanRepayDateInput"
+                    class="date-text-input"
+                    inputmode="numeric"
+                    maxlength="10"
+                    placeholder="YYYY-MM-DD"
+                    autocomplete="off"
+                    value=""
+                  />
+                  <button
+                    type="button"
+                    id="loanRepayDateBtn"
+                    class="date-picker-btn"
+                    title="달력에서 날짜 선택"
+                    aria-label="대출상환예정일 달력 열기"
+                  >
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                      <line x1="16" y1="2" x2="16" y2="6" />
+                      <line x1="8" y1="2" x2="8" y2="6" />
+                      <line x1="3" y1="10" x2="21" y2="10" />
+                    </svg>
+                  </button>
+                  <input
+                    type="date"
+                    id="loanRepayDatePicker"
+                    class="date-native-hidden"
+                    tabindex="-1"
+                    aria-hidden="true"
+                    value=""
+                  />
+                </div>
                 <button type="button" id="matchMaturityBtn" class="inline-action-btn" title="예금 만기일로 자동 설정">예금만기일까지</button>
               </div>
+              <span id="loanRepayDateErr" class="date-error-hint" role="alert">존재하지 않는 날짜입니다. (YYYY-MM-DD)</span>
             </div>
 
             <div id="loanScheduleSummary" class="meta-bar tabular" style="display:none;">
@@ -2362,12 +2579,20 @@
         contractPresetBtns: document.querySelectorAll('[data-contract-preset]'),
         contractStepBtns: document.querySelectorAll('[data-contract-step]'),
 
+        depositStartDateWrap: document.getElementById('depositStartDateWrap'),
         depositStartDateInput: document.getElementById('depositStartDateInput'),
+        depositStartDateBtn: document.getElementById('depositStartDateBtn'),
+        depositStartDatePicker: document.getElementById('depositStartDatePicker'),
+        depositStartDateErr: document.getElementById('depositStartDateErr'),
         totalMonthsInput: document.getElementById('totalMonthsInput'),
         monthsPresetBtns: document.querySelectorAll('[data-months-preset]'),
         maturityDateDisplay: document.getElementById('maturityDateDisplay'),
 
+        loanDateWrap: document.getElementById('loanDateWrap'),
         loanDateInput: document.getElementById('loanDateInput'),
+        loanDateBtn: document.getElementById('loanDateBtn'),
+        loanDatePicker: document.getElementById('loanDatePicker'),
+        loanDateErr: document.getElementById('loanDateErr'),
         todayBtn: document.getElementById('todayBtn'),
         elapsedPeriodText: document.getElementById('elapsedPeriodText'),
         elapsedDaysSubText: document.getElementById('elapsedDaysSubText'),
@@ -2403,7 +2628,11 @@
 
         loanDaysInput: document.getElementById('loanDaysInput'),
         loanDaysPresetBtns: document.querySelectorAll('[data-loan-days-preset]'),
+        loanRepayDateWrap: document.getElementById('loanRepayDateWrap'),
         loanRepayDateInput: document.getElementById('loanRepayDateInput'),
+        loanRepayDateBtn: document.getElementById('loanRepayDateBtn'),
+        loanRepayDatePicker: document.getElementById('loanRepayDatePicker'),
+        loanRepayDateErr: document.getElementById('loanRepayDateErr'),
         matchMaturityBtn: document.getElementById('matchMaturityBtn'),
         loanScheduleSummary: document.getElementById('loanScheduleSummary'),
         loanScheduleSummaryText: document.getElementById('loanScheduleSummaryText'),
@@ -2456,6 +2685,30 @@
         toast: document.getElementById('toast')
       };
 
+      const dateFields = {
+        depositStart: {
+          wrap: el.depositStartDateWrap,
+          input: el.depositStartDateInput,
+          btn: el.depositStartDateBtn,
+          picker: el.depositStartDatePicker,
+          err: el.depositStartDateErr
+        },
+        loanDate: {
+          wrap: el.loanDateWrap,
+          input: el.loanDateInput,
+          btn: el.loanDateBtn,
+          picker: el.loanDatePicker,
+          err: el.loanDateErr
+        },
+        loanRepay: {
+          wrap: el.loanRepayDateWrap,
+          input: el.loanRepayDateInput,
+          btn: el.loanRepayDateBtn,
+          picker: el.loanRepayDatePicker,
+          err: el.loanRepayDateErr
+        }
+      };
+
       /* ---------- Date Utilities (UTC Midnight Safe) ---------- */
       function parseISODate(str) {
         if (!str || typeof str !== 'string') return null;
@@ -2464,6 +2717,7 @@
         const y = Number(m[1]);
         const mo = Number(m[2]);
         const d = Number(m[3]);
+        if (y < 1900 || y > 2100) return null;
         const dt = new Date(Date.UTC(y, mo - 1, d));
         if (
           dt.getUTCFullYear() !== y ||
@@ -2538,9 +2792,107 @@
         return `${span.fullMonths}개월 ${span.remDays}일`;
       }
 
-      function syncDateEmptyClass(inputEl) {
-        if (!inputEl) return;
-        inputEl.classList.toggle('date-empty', !inputEl.value);
+      /* ---------- Hybrid Date Formatting, Validation & Picker Sync ---------- */
+      function formatDateDigits(rawValue) {
+        const digits = String(rawValue || '').replace(/[^\d]/g, '').slice(0, 8);
+        if (digits.length <= 4) return digits;
+        if (digits.length <= 6) return `${digits.slice(0, 4)}-${digits.slice(4)}`;
+        return `${digits.slice(0, 4)}-${digits.slice(4, 6)}-${digits.slice(6)}`;
+      }
+
+      function formatDateTextInputPreserveCaret(inputEl) {
+        const raw = inputEl.value;
+        const selStart = typeof inputEl.selectionStart === 'number' ? inputEl.selectionStart : raw.length;
+        const digitsBeforeCaret = raw.slice(0, selStart).replace(/[^\d]/g, '').length;
+        const formatted = formatDateDigits(raw);
+
+        if (formatted !== raw) {
+          inputEl.value = formatted;
+          if (typeof inputEl.setSelectionRange === 'function' && document.activeElement === inputEl) {
+            let nextCaret = formatted.length;
+            if (digitsBeforeCaret <= 4) {
+              nextCaret = digitsBeforeCaret;
+            } else if (digitsBeforeCaret <= 6) {
+              nextCaret = digitsBeforeCaret + 1;
+            } else {
+              nextCaret = Math.min(formatted.length, digitsBeforeCaret + 2);
+            }
+            try {
+              inputEl.setSelectionRange(nextCaret, nextCaret);
+            } catch (e) {}
+          }
+        }
+        return formatted;
+      }
+
+      function syncHybridDateState(field) {
+        if (!field || !field.input) return null;
+        const val = field.input.value.trim();
+        const parsed = parseISODate(val);
+        const isInvalidComplete = val.length === 10 && !parsed;
+
+        if (field.wrap) field.wrap.classList.toggle('is-invalid', isInvalidComplete);
+        if (field.err) field.err.classList.toggle('show', isInvalidComplete);
+        if (field.picker) {
+          field.picker.value = parsed ? formatISODate(parsed) : '';
+        }
+        return parsed;
+      }
+
+      function setHybridDateValue(field, isoStr) {
+        if (!field || !field.input) return null;
+        const normalized = isoStr ? formatDateDigits(isoStr) : '';
+        field.input.value = normalized;
+        return syncHybridDateState(field);
+      }
+
+      function openNativeDatePicker(field) {
+        if (!field || !field.picker) return;
+        syncHybridDateState(field);
+        const pickerEl = field.picker;
+        if (typeof pickerEl.showPicker === 'function') {
+          try {
+            pickerEl.showPicker();
+            return;
+          } catch (e) {}
+        }
+        const prevPE = pickerEl.style.pointerEvents;
+        pickerEl.style.pointerEvents = 'auto';
+        pickerEl.focus();
+        try {
+          pickerEl.click();
+        } catch (e) {}
+        setTimeout(() => {
+          pickerEl.style.pointerEvents = prevPE;
+        }, 300);
+      }
+
+      function bindHybridDateField(field, onValueChange) {
+        if (!field || !field.input) return;
+
+        field.input.addEventListener('input', () => {
+          formatDateTextInputPreserveCaret(field.input);
+          syncHybridDateState(field);
+          onValueChange();
+        });
+
+        field.input.addEventListener('blur', () => {
+          formatDateTextInputPreserveCaret(field.input);
+          syncHybridDateState(field);
+        });
+
+        if (field.btn) {
+          field.btn.addEventListener('click', () => {
+            openNativeDatePicker(field);
+          });
+        }
+
+        if (field.picker) {
+          field.picker.addEventListener('change', () => {
+            setHybridDateValue(field, field.picker.value);
+            onValueChange();
+          });
+        }
       }
 
       /* ---------- Formatting Helpers ---------- */
@@ -2760,13 +3112,11 @@
         const loanDateObj = parseISODate(el.loanDateInput.value);
 
         if (rawDaysStr === '') {
-          el.loanRepayDateInput.value = '';
-          syncDateEmptyClass(el.loanRepayDateInput);
+          setHybridDateValue(dateFields.loanRepay, '');
         } else if (loanDateObj) {
           const days = Math.max(0, Math.round(safeNum(rawDaysStr, 0)));
           const repayObj = addDaysISO(loanDateObj, days);
-          el.loanRepayDateInput.value = formatISODate(repayObj);
-          syncDateEmptyClass(el.loanRepayDateInput);
+          setHybridDateValue(dateFields.loanRepay, formatISODate(repayObj));
         }
         syncLoanPeriodPresets();
         calculateAndRender();
@@ -2774,8 +3124,7 @@
 
       function syncLoanFromRepayDate() {
         state.loanPeriodSource = 'date';
-        syncDateEmptyClass(el.loanRepayDateInput);
-        const repayObj = parseISODate(el.loanRepayDateInput.value);
+        const repayObj = syncHybridDateState(dateFields.loanRepay);
         const loanDateObj = parseISODate(el.loanDateInput.value);
 
         if (!repayObj) {
@@ -2793,26 +3142,19 @@
       }
 
       function handleLoanStartDateChange() {
-        syncDateEmptyClass(el.loanDateInput);
-        const loanDateObj = parseISODate(el.loanDateInput.value);
+        const loanDateObj = syncHybridDateState(dateFields.loanDate);
         if (loanDateObj) {
-          if (state.loanPeriodSource === 'date' && el.loanRepayDateInput.value) {
-            const repayObj = parseISODate(el.loanRepayDateInput.value);
-            if (repayObj) {
-              const d = diffDaysISO(loanDateObj, repayObj);
-              el.loanDaysInput.value = d >= 0 ? String(d) : '';
-            }
+          const repayObj = parseISODate(el.loanRepayDateInput.value);
+          if (state.loanPeriodSource === 'date' && repayObj) {
+            const d = diffDaysISO(loanDateObj, repayObj);
+            el.loanDaysInput.value = d >= 0 ? String(d) : '';
           } else if (el.loanDaysInput.value.trim() !== '') {
             const days = Math.max(0, Math.round(safeNum(el.loanDaysInput.value, 0)));
-            const repayObj = addDaysISO(loanDateObj, days);
-            el.loanRepayDateInput.value = formatISODate(repayObj);
-            syncDateEmptyClass(el.loanRepayDateInput);
-          } else if (el.loanRepayDateInput.value) {
-            const repayObj = parseISODate(el.loanRepayDateInput.value);
-            if (repayObj) {
-              const d = diffDaysISO(loanDateObj, repayObj);
-              el.loanDaysInput.value = d >= 0 ? String(d) : '';
-            }
+            const nextRepayObj = addDaysISO(loanDateObj, days);
+            setHybridDateValue(dateFields.loanRepay, formatISODate(nextRepayObj));
+          } else if (repayObj) {
+            const d = diffDaysISO(loanDateObj, repayObj);
+            el.loanDaysInput.value = d >= 0 ? String(d) : '';
           }
         }
         syncLoanPeriodPresets();
@@ -3268,13 +3610,13 @@
             principal: inputAmount,
             contractRate: hasContractRate ? Number(contractRate.toFixed(2)) : '',
             totalMonths: hasTotalMonths ? totalMonths : '',
-            depositStartDate: el.depositStartDateInput.value,
-            loanDate: el.loanDateInput.value,
+            depositStartDate: startDateObj ? formatISODate(startDateObj) : '',
+            loanDate: loanDateObj ? formatISODate(loanDateObj) : '',
             taxRateValue: el.taxTypeSelect.value,
             earlyNormalTax: el.earlyNormalTaxCheck.checked,
             loanAmount,
             loanDays: hasLoanDaysInput ? loanDays : '',
-            loanRepayDate: el.loanRepayDateInput.value,
+            loanRepayDate: repayDateObj ? formatISODate(repayDateObj) : '',
             loanPeriodSource: state.loanPeriodSource
           },
           result: {
@@ -3321,14 +3663,12 @@
         el.contractRateInput.value = '';
         syncContractRatePresets();
 
-        el.depositStartDateInput.value = '';
-        syncDateEmptyClass(el.depositStartDateInput);
+        setHybridDateValue(dateFields.depositStart, '');
 
         el.totalMonthsInput.value = '';
         syncMonthsPresets();
 
-        el.loanDateInput.value = '';
-        syncDateEmptyClass(el.loanDateInput);
+        setHybridDateValue(dateFields.loanDate, '');
 
         el.taxTypeSelect.value = '0.154';
         el.earlyNormalTaxCheck.checked = true;
@@ -3337,8 +3677,7 @@
         el.loanDaysInput.value = '';
         syncLoanPeriodPresets();
 
-        el.loanRepayDateInput.value = '';
-        syncDateEmptyClass(el.loanRepayDateInput);
+        setHybridDateValue(dateFields.loanRepay, '');
 
         el.saveMemoInput.value = '';
 
@@ -3442,11 +3781,8 @@
           : '';
         syncMonthsPresets();
 
-        el.depositStartDateInput.value = inp.depositStartDate || '';
-        syncDateEmptyClass(el.depositStartDateInput);
-
-        el.loanDateInput.value = inp.loanDate || '';
-        syncDateEmptyClass(el.loanDateInput);
+        setHybridDateValue(dateFields.depositStart, inp.depositStartDate || '');
+        setHybridDateValue(dateFields.loanDate, inp.loanDate || '');
 
         if (inp.taxRateValue !== undefined) {
           el.taxTypeSelect.value = String(inp.taxRateValue);
@@ -3459,8 +3795,7 @@
         el.loanDaysInput.value = inp.loanDays !== '' && inp.loanDays !== undefined
           ? String(Math.max(0, Math.round(safeNum(inp.loanDays, 0))))
           : '';
-        el.loanRepayDateInput.value = inp.loanRepayDate || '';
-        syncDateEmptyClass(el.loanRepayDateInput);
+        setHybridDateValue(dateFields.loanRepay, inp.loanRepayDate || '');
         state.loanPeriodSource = inp.loanPeriodSource || (el.loanRepayDateInput.value ? 'date' : 'days');
         syncLoanPeriodPresets();
 
@@ -3665,15 +4000,8 @@
         });
       });
 
-      // Deposit start date & period
-      el.depositStartDateInput.addEventListener('change', () => {
-        syncDateEmptyClass(el.depositStartDateInput);
-        calculateAndRender();
-      });
-      el.depositStartDateInput.addEventListener('input', () => {
-        syncDateEmptyClass(el.depositStartDateInput);
-        calculateAndRender();
-      });
+      // Deposit start date (hybrid direct input + calendar picker) & period
+      bindHybridDateField(dateFields.depositStart, calculateAndRender);
 
       el.totalMonthsInput.addEventListener('input', () => {
         syncMonthsPresets();
@@ -3689,17 +4017,17 @@
         });
       });
 
-      // Loan start date & [오늘] button
-      el.loanDateInput.addEventListener('change', handleLoanStartDateChange);
-      el.loanDateInput.addEventListener('input', handleLoanStartDateChange);
+      // Loan start date (hybrid direct input + calendar picker) & [오늘] button
+      bindHybridDateField(dateFields.loanDate, handleLoanStartDateChange);
 
       el.todayBtn.addEventListener('click', () => {
-        el.loanDateInput.value = getTodayISODate();
+        const todayStr = getTodayISODate();
+        setHybridDateValue(dateFields.loanDate, todayStr);
         handleLoanStartDateChange();
-        showToast(`대출 예정일자를 오늘(${el.loanDateInput.value})로 입력했습니다.`);
+        showToast(`대출 예정일자를 오늘(${todayStr})로 입력했습니다.`);
       });
 
-      // Bidirectional Loan Days <-> Loan Repayment Date
+      // Bidirectional Loan Days <-> Loan Repayment Date (hybrid)
       el.loanDaysInput.addEventListener('input', syncLoanFromDays);
 
       el.loanDaysPresetBtns.forEach((btn) => {
@@ -3710,8 +4038,7 @@
         });
       });
 
-      el.loanRepayDateInput.addEventListener('change', syncLoanFromRepayDate);
-      el.loanRepayDateInput.addEventListener('input', syncLoanFromRepayDate);
+      bindHybridDateField(dateFields.loanRepay, syncLoanFromRepayDate);
 
       // [예금만기일까지] button
       el.matchMaturityBtn.addEventListener('click', () => {
@@ -3721,8 +4048,7 @@
           return;
         }
         const matStr = formatISODate(maturityObj);
-        el.loanRepayDateInput.value = matStr;
-        syncDateEmptyClass(el.loanRepayDateInput);
+        setHybridDateValue(dateFields.loanRepay, matStr);
         state.loanPeriodSource = 'date';
 
         const loanDateObj = parseISODate(el.loanDateInput.value);
@@ -3813,9 +4139,9 @@
 
       // Initial startup (all inputs empty)
       initTheme();
-      syncDateEmptyClass(el.depositStartDateInput);
-      syncDateEmptyClass(el.loanDateInput);
-      syncDateEmptyClass(el.loanRepayDateInput);
+      syncHybridDateState(dateFields.depositStart);
+      syncHybridDateState(dateFields.loanDate);
+      syncHybridDateState(dateFields.loanRepay);
       syncContractRatePresets();
       syncMonthsPresets();
       syncLoanPeriodPresets();
