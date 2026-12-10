@@ -1081,29 +1081,6 @@
       margin-top: 2px;
     }
 
-    /* Checkbox */
-    .checkbox-row {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      padding: 8px 10px;
-      border-radius: var(--radius-sm);
-      background: var(--bg-subtle);
-      cursor: pointer;
-      user-select: none;
-      font-size: 0.84rem;
-      color: var(--text-primary);
-      font-weight: 500;
-    }
-
-    .checkbox-row input[type="checkbox"] {
-      width: 17px;
-      height: 17px;
-      accent-color: var(--accent);
-      cursor: pointer;
-      margin: 0;
-    }
-
     /* Result Conclusion Card */
     .verdict-card {
       border-radius: var(--radius-lg);
@@ -2236,10 +2213,6 @@
               <option value="0.095">세금우대 - 소득기준 미충족 2027년 기준 (9.5%)</option>
               <option value="0">비과세 (0%)</option>
             </select>
-            <label class="checkbox-row" for="earlyNormalTaxCheck">
-              <input type="checkbox" id="earlyNormalTaxCheck" checked />
-              <span>중도해지 시 일반과세(15.4%) 적용</span>
-            </label>
           </div>
         </div>
       </section>
@@ -2613,7 +2586,6 @@
         tierRows: document.querySelectorAll('[data-tier-row]'),
 
         taxTypeSelect: document.getElementById('taxTypeSelect'),
-        earlyNormalTaxCheck: document.getElementById('earlyNormalTaxCheck'),
 
         loanAmountInput: document.getElementById('loanAmountInput'),
         loanAmountKoreanHint: document.getElementById('loanAmountKoreanHint'),
@@ -3346,11 +3318,9 @@
           el.loanScheduleSummary.style.display = 'none';
         }
 
-        // Tax Options
+        // Tax Options (만기·중도해지 동일 과세율 적용)
         const selectedTaxRate = safeNum(el.taxTypeSelect.value, 0);
         const selectedTaxLabel = el.taxTypeSelect.options[el.taxTypeSelect.selectedIndex].text;
-        const earlyNormalTax = el.earlyNormalTaxCheck.checked;
-        const earlyTaxRate = earlyNormalTax ? 0.154 : selectedTaxRate;
 
         // Readiness Flags
         const isDepositReady =
@@ -3386,7 +3356,7 @@
           }
         }
         const canPre = Math.floor(canPreExact + 1e-9);
-        const canTax = Math.round(canPre * earlyTaxRate);
+        const canTax = Math.round(canPre * selectedTaxRate);
         const canAfter = canPre - canTax; // A
 
         // 3) Collateral Loan Interest (Bullet Fixed) & Net Benefit (B)
@@ -3432,7 +3402,7 @@
         } else {
           // Break-even is calculable as soon as deposit + loanAmount > 0
           if (loanAmount > 0) {
-            const interestGapExact = (matPreExact * (1 - selectedTaxRate)) - (canPreExact * (1 - earlyTaxRate));
+            const interestGapExact = (matPreExact - canPreExact) * (1 - selectedTaxRate);
             const be = calcBreakEvenDays(interestGapExact, loanAmount, finalLoanRate);
 
             if (be.status === 'never') {
@@ -3531,16 +3501,15 @@
         }
 
         // 6) Update Comparison Table
-        const matTaxPct = `${(selectedTaxRate * 100).toFixed(1)}%`;
-        const canTaxPct = `${(earlyTaxRate * 100).toFixed(1)}%`;
+        const taxPct = `${(selectedTaxRate * 100).toFixed(1)}%`;
 
         el.tblMatPre.textContent = formatWon(matPre);
         el.tblCanPre.textContent = formatWon(canPre);
         el.tblLoanPre.textContent = formatWon(matPre);
 
-        el.tblMatTax.innerHTML = `${matTax > 0 ? '-' : ''}${formatWon(matTax)}<span class="sub-rate">${matTaxPct}</span>`;
-        el.tblCanTax.innerHTML = `${canTax > 0 ? '-' : ''}${formatWon(canTax)}<span class="sub-rate">${canTaxPct}</span>`;
-        el.tblLoanTax.innerHTML = `${matTax > 0 ? '-' : ''}${formatWon(matTax)}<span class="sub-rate">${matTaxPct}</span>`;
+        el.tblMatTax.innerHTML = `${matTax > 0 ? '-' : ''}${formatWon(matTax)}<span class="sub-rate">${taxPct}</span>`;
+        el.tblCanTax.innerHTML = `${canTax > 0 ? '-' : ''}${formatWon(canTax)}<span class="sub-rate">${taxPct}</span>`;
+        el.tblLoanTax.innerHTML = `${matTax > 0 ? '-' : ''}${formatWon(matTax)}<span class="sub-rate">${taxPct}</span>`;
 
         el.tblMatAfter.textContent = formatWon(matAfter);
         el.tblCanAfter.textContent = formatWon(canAfter);
@@ -3584,7 +3553,7 @@
           `- 예금 신규일자 ~ 만기일자: ${startStr} ~ ${matStr}`,
           `- 대출 예정일자(해지 기준일): ${loanDateStr} (경과 ${elapsedSummaryStr})`,
           `- 중도해지 적용이율(자동): ${mgEarlySummaryStr}`,
-          `- 과세 구분: ${selectedTaxLabel} / 중도해지 세율: ${canTaxPct}`,
+          `- 과세 구분: ${selectedTaxLabel}`,
           '',
           '2. 범위내대출 조건 (신목동MG 규정 고정)',
           `- 범위내대출 신청 금액: ${formatWon(loanAmount)}`,
@@ -3622,7 +3591,6 @@
             depositStartDate: startDateObj ? formatISODate(startDateObj) : '',
             loanDate: loanDateObj ? formatISODate(loanDateObj) : '',
             taxRateValue: el.taxTypeSelect.value,
-            earlyNormalTax: el.earlyNormalTaxCheck.checked,
             loanAmount,
             loanDays: hasLoanDaysInput ? loanDays : '',
             loanRepayDate: repayDateObj ? formatISODate(repayDateObj) : '',
@@ -3680,7 +3648,6 @@
         setHybridDateValue(dateFields.loanDate, '');
 
         el.taxTypeSelect.value = '0.154';
-        el.earlyNormalTaxCheck.checked = true;
 
         el.loanAmountInput.value = '';
         el.loanDaysInput.value = '';
@@ -3796,7 +3763,6 @@
         if (inp.taxRateValue !== undefined) {
           el.taxTypeSelect.value = String(inp.taxRateValue);
         }
-        el.earlyNormalTaxCheck.checked = Boolean(inp.earlyNormalTax);
 
         const loanNum = Math.max(0, Math.round(Number(inp.loanAmount) || 0));
         el.loanAmountInput.value = loanNum > 0 ? loanNum.toLocaleString('ko-KR') : '';
@@ -4083,7 +4049,6 @@
 
       // Tax controls
       el.taxTypeSelect.addEventListener('change', calculateAndRender);
-      el.earlyNormalTaxCheck.addEventListener('change', calculateAndRender);
 
       // History controls
       el.saveCalcBtn.addEventListener('click', saveCurrentCalculation);
