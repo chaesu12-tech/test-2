@@ -2777,11 +2777,9 @@
           fullMonths += 1;
         }
         const anchor = addMonthsISO(startObj, fullMonths);
-        const nextAnchor = addMonthsISO(startObj, fullMonths + 1);
         const remDays = diffDaysISO(anchor, endObj);
-        const spanDays = Math.max(1, diffDaysISO(anchor, nextAnchor));
         const totalDays = diffDaysISO(startObj, endObj);
-        const exactMonths = fullMonths + remDays / spanDays;
+        const exactMonths = Math.round((fullMonths + remDays / 30) * 100) / 100;
         return { fullMonths, remDays, totalDays, exactMonths };
       }
 
@@ -2996,20 +2994,23 @@
         return MG_EARLY_TIERS[MG_EARLY_TIERS.length - 1];
       }
 
-      function calcMGEarlyRate(contractRate, elapsedMonthsCapped, contractMonths) {
+      function calcMGEarlyRate(contractRate, elapsedMonthsCapped, contractMonths, fullMonths) {
         if (!Number.isFinite(contractRate) || contractRate <= 0) return null;
         if (!Number.isFinite(elapsedMonthsCapped) || elapsedMonthsCapped < 0) return null;
         if (!Number.isFinite(contractMonths) || contractMonths <= 0) return null;
 
-        const tier = getMGEarlyTier(elapsedMonthsCapped);
-        const calcRate = tier.fixedNoElapsedRatio
+        const tierMonths = Number.isFinite(fullMonths) ? fullMonths : elapsedMonthsCapped;
+        const tier = getMGEarlyTier(tierMonths);
+        const rawRate = tier.fixedNoElapsedRatio
           ? contractRate * (tier.ratioPct / 100)
           : contractRate * (tier.ratioPct / 100) * (elapsedMonthsCapped / contractMonths);
+        const calcRate = Math.floor(rawRate * 100 + 1e-9) / 100;
         const finalRate = Math.max(calcRate, tier.minRate);
         const isMinApplied = calcRate < tier.minRate - 1e-12;
 
         return {
           tier,
+          rawRate,
           calcRate,
           minRate: tier.minRate,
           finalRate,
@@ -3268,7 +3269,7 @@
 
         // MG Early Termination Rate Auto Calculation
         const mgEarly = (elapsedSpan && hasTotalMonths && hasContractRate && !isDateOrderInvalid)
-          ? calcMGEarlyRate(contractRate, elapsedMonthsCapped, totalMonths)
+          ? calcMGEarlyRate(contractRate, elapsedMonthsCapped, totalMonths, elapsedSpan.fullMonths)
           : null;
 
         el.tierRows.forEach((row) => {
@@ -3289,8 +3290,8 @@
           el.mgMinAppliedText.classList.toggle('is-min-applied', mgEarly.isMinApplied);
           el.mgFinalRateText.textContent = `${mgEarly.finalRate.toFixed(2)}%`;
           el.mgFormulaDetailText.textContent = mgEarly.isFixedNoElapsedRatio
-            ? `계산식: 기본이율 ${contractRate.toFixed(2)}% × 80% 고정 (경과비율 미적용, 최소 0.50%) = ${mgEarly.calcRate.toFixed(2)}% → 최종 ${mgEarly.finalRate.toFixed(2)}%`
-            : `계산식: ${contractRate.toFixed(2)}% × ${mgEarly.tier.ratioPct.toFixed(2)}% × (${elapsedMonthsCapped.toFixed(2)} ÷ ${totalMonths}) = ${mgEarly.calcRate.toFixed(2)}% → 최종 ${mgEarly.finalRate.toFixed(2)}%`;
+            ? `계산식: 기본이율 ${contractRate.toFixed(2)}% × 80% 고정 (경과비율 미적용, 최소 0.50%) = ${mgEarly.calcRate.toFixed(2)}% (절사) → 최종 ${mgEarly.finalRate.toFixed(2)}%`
+            : `계산식: ${contractRate.toFixed(2)}% × ${mgEarly.tier.ratioPct.toFixed(2)}% × (${elapsedMonthsCapped.toFixed(2)} ÷ ${totalMonths}) = ${mgEarly.calcRate.toFixed(2)}% (절사) → 최종 ${mgEarly.finalRate.toFixed(2)}%`;
         } else {
           el.mgFinalEarlyRateBadge.textContent = '대기 중';
           el.mgFinalEarlyRateBadge.classList.add('is-waiting');
@@ -3373,7 +3374,7 @@
         const matTax = Math.round(matPre * selectedTaxRate);
         const matAfter = matPre - matTax;
 
-        // 2) Early Termination Interest (A)
+        // 2) Early Termination Interest (A) — 원 미만 절사
         let canPreExact = 0;
         const earlyRate = mgEarly ? mgEarly.finalRate : 0;
         if (isDepositReady) {
@@ -3384,7 +3385,7 @@
             canPreExact = inputAmount * (earlyRate / 100) * (depMonthSum / 12);
           }
         }
-        const canPre = Math.round(canPreExact);
+        const canPre = Math.floor(canPreExact + 1e-9);
         const canTax = Math.round(canPre * earlyTaxRate);
         const canAfter = canPre - canTax; // A
 
