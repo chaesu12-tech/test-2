@@ -11,9 +11,9 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="신목동MG계산기" />
   <link rel="manifest" href="./manifest.json" />
-  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
-  <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png" />
-  <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=2" />
+  <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png?v=2" />
+  <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png?v=2" />
   <style>
     :root {
       --mg-blue: #0066B3;
@@ -173,12 +173,16 @@
       min-width: 0;
     }
 
-    .mg-logo-svg {
+    .mg-logo-img {
       width: 42px;
       height: 42px;
       flex-shrink: 0;
+      display: block;
+      object-fit: cover;
       border-radius: 11px;
-      box-shadow: 0 2px 8px rgba(0, 102, 179, 0.22);
+      background: #ffffff;
+      border: 1px solid var(--border-default);
+      box-shadow: 0 2px 8px rgba(0, 102, 179, 0.14);
     }
 
     .title-group {
@@ -1714,7 +1718,7 @@
         gap: 10px;
       }
 
-      .mg-logo-svg {
+      .mg-logo-img {
         width: 36px;
         height: 36px;
         border-radius: 9px;
@@ -1864,27 +1868,8 @@
     <div class="brand-top-stripe" aria-hidden="true"></div>
     <div class="header-inner">
       <div class="brand-lockup">
-        <!-- MG 새마을금고 스타일 인라인 SVG 심볼 로고 -->
-        <svg class="mg-logo-svg" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="MG 신목동새마을금고 로고">
-          <defs>
-            <linearGradient id="mgHeaderBg" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#0076CC" />
-              <stop offset="55%" stop-color="#0066B3" />
-              <stop offset="100%" stop-color="#00447E" />
-            </linearGradient>
-            <linearGradient id="mgHeaderSky" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#69D7FF" />
-              <stop offset="100%" stop-color="#00A0E9" />
-            </linearGradient>
-          </defs>
-          <rect width="64" height="64" rx="15" fill="url(#mgHeaderBg)" />
-          <circle cx="52" cy="12" r="16" fill="#00A0E9" fill-opacity="0.18" />
-          <path d="M 14 31 A 18 18 0 0 1 46.5 21" fill="none" stroke="url(#mgHeaderSky)" stroke-width="4.2" stroke-linecap="round" />
-          <path d="M 50 33 A 18 18 0 0 1 17.5 43" fill="none" stroke="#FFFFFF" stroke-opacity="0.92" stroke-width="3.2" stroke-linecap="round" />
-          <circle cx="48.5" cy="24.5" r="2.3" fill="#69D7FF" />
-          <circle cx="32" cy="32" r="13.5" fill="#005296" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1" />
-          <text x="32" y="36.6" text-anchor="middle" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, 'Noto Sans KR', Arial, sans-serif" font-size="13.5" font-weight="900" letter-spacing="-0.6">MG</text>
-        </svg>
+        <!-- 신목동새마을금고 로고 -->
+        <img class="mg-logo-img" src="./icon-192.png?v=2" alt="신목동새마을금고 로고" width="42" height="42" />
         <div class="title-group">
           <div class="title-row">
             <h1>신목동새마을금고</h1>
